@@ -1,6 +1,9 @@
+## v2.2.0
+Stranger-agent completeness release. No benchmark claimed; owner eye final.
+
 # Release Notes
 
-## v2.1.0 — 2026-12-28
+## v2.2.0 — 2026-12-28
 Stranger-agent usability: quickstart, glossary, any-agent snippet, eval self-test, single-agent mode, output contract. No benchmark claim; owner eye final.
 
 ## v2.0.1 — 2026-12-28

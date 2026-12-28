@@ -1,0 +1,6 @@
+interface:
+  display_name: "M.S.L Council Skill"
+  short_description: "Council + Runtime Council evidence-gated thinking"
+  default_prompt: "@Active council judge this claim with card, seats, refuter, funnel and owner-eye verdict."
+policy:
+  allow_implicit_invocation: false

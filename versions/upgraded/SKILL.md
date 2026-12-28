@@ -1,13 +1,16 @@
 ---
 name: msl-council-skill
 description: Council + Runtime Council — multi-seat thinking with REAL/EDGE/THEORETICAL evidence gate, finder!=judge refuter, seeded controls, funnel counting, owner-eye final. Triggers @Active council / @active Runtime council.
-version: 2.1.0
 license: Apache-2.0
+compatibility: Any agent that can read Markdown instructions; Python 3 optional for scripts. No network required.
+metadata:
+  version: "2.2.0"
+  author: "Shariya Kabir"
 ---
 
 # Council + Runtime Council
 
-Owner triggers (2026-12-28):
+Owner triggers (2026-12-28; case-insensitive, punctuation-tolerant):
 - `@Active council` = activate Council thinking for that work.
 - `@active Runtime council` = Runtime Council starts working live during the run.
 - Council upgrade adopted 2026-12-28: first upgrade Council, then hunting continues trustworthy.
@@ -154,3 +157,12 @@ disputed, bug counts claimed, design trade-off with paradox, or owner triggers i
 6. What is NOT established. 7. One recommended next step + owner ruling needed.
 Never: bare bug count, presence=PASS, machine PASS replacing owner eye,
 invented precision, or hiding a failed control.
+
+## Bundled resources (progressive disclosure)
+Read only what the task needs, relative to this skill root:
+- Seat prompts: [references/seats.md](references/seats.md)
+- Runtime gates: [references/runtime-gates.md](references/runtime-gates.md)
+- Evidence gate: [references/evidence-gate.md](references/evidence-gate.md)
+- Glossary: [references/glossary.md](references/glossary.md)
+- Templates: [assets/council-card.md](assets/council-card.md), [assets/bug-claim.md](assets/bug-claim.md), [assets/proof-packet.md](assets/proof-packet.md), [assets/owner-eye-packet.md](assets/owner-eye-packet.md)
+- Chair: publishes card, enforces caps/stop, records dissent; does not vote on verdict.

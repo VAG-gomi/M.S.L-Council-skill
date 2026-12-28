@@ -1,9 +1,12 @@
+## [2.2.0] - 2026-12-28
+Stranger-agent completeness: references/assets/agents standard dirs, full-bundle install (sh+ps1), real schema validation, link checker, eval scorer+cases, governance/support/citation files.
+
 # Changelog
 Format: Keep a Changelog. Versioning: SemVer (see `RELEASING.md`).
 
 ## [Unreleased]
 
-## [2.1.0] - 2026-12-28
+## [2.2.0] - 2026-12-28
 ### Added
 - Stranger-agent audit fixes: SKILL frontmatter, single-agent + lightweight mode, when-NOT-to-use, output contract, generic owner (not hardcoded), QUICKSTART/GLOSSARY/AGENTS-snippet/FAQ, eval/ seeded task+rubric, expanded demos/lessons practice, install backup+version, stale release/CI wording fixed.
 

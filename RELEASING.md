@@ -4,7 +4,7 @@
 - **MAJOR** (`2.0.0`): formation, authority, quorum, veto, trigger, or bar
   changes. Always needs owner ruling. Previous formation = `1.0.0`,
   upgraded formation = `2.0.0`.
-- **MINOR** (`2.1.0`): rule/tactic addition that does not change authority.
+- **MINOR** (`2.2.0`): rule/tactic addition that does not change authority.
 - **PATCH** (`2.0.1`): wording, docs, examples, checks — no rule change.
 
 Single source of truth: `VERSION` file. `skill.json` version,
