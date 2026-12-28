@@ -1,4 +1,4 @@
-# M.S.L Council Skill — v2.0.1
+# M.S.L Council Skill — v2.1.0
 
 Version: see `VERSION` / `skill.json`. Install: `INSTALL.md`. Releasing: `RELEASING.md`.
 
@@ -19,12 +19,17 @@ See `VERSIONS.md` for the change record.
 - `versions/` — upgraded and previous (labelled reconstruction) formations.
 - `examples/` — worked Council call, bug-hunt funnel, Runtime Council session.
 - `tests/check_repo.py` — repository checks (run: `python3 tests/check_repo.py`).
-- `VERSION`, `skill.json` — version (2.0.1) and package metadata.
-- `INSTALL.md`, `RELEASING.md`, `docs/ci/check.yml` — install, SemVer/release process, CI workflow (owner pastes into Actions; connector cannot push workflows, tags, or releases).
+- `VERSION`, `skill.json` — version (2.1.0) and package metadata.
+- `INSTALL.md`, `RELEASING.md`, `docs/ci/check.yml` — install, SemVer/release process, CI workflow (live in Actions; check.yml green).
 - `CHANGELOG.md`, `RELEASE_NOTES.md` — change and release records.
 - `CONTRIBUTING.md`, `SECURITY.md` — contribution and security policy.
 - `SETUP.md`, `tutorial/`, `lessons/` (9), `demos/`, `data/`, `templates/`, `schemas/`, `scripts/` (install/verify/validate/demo), `VERIFICATION.md`.
 - `LICENSE`, `NOTICE` — Apache-2.0 licence and copyright notice.
+
+## Start here (stranger agent / user)
+`QUICKSTART.md` (5 min) · `GLOSSARY.md` · `AGENTS-snippet.md` (any agent) ·
+`eval/` (seeded self-test + rubric) · `FAQ.md`. No performance benchmark is
+claimed: prove it on your agent with eval/ and publish funnel + control score.
 
 ## Core rules (summary)
 - Bug claims are classified REAL / EDGE / THEORETICAL and never merged into a bare count.

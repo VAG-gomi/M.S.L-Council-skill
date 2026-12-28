@@ -1,3 +1,10 @@
+---
+name: msl-council-skill
+description: Council + Runtime Council — multi-seat thinking with REAL/EDGE/THEORETICAL evidence gate, finder!=judge refuter, seeded controls, funnel counting, owner-eye final. Triggers @Active council / @active Runtime council.
+version: 2.1.0
+license: Apache-2.0
+---
+
 # Council + Runtime Council
 
 Owner triggers (2026-12-28):
@@ -51,7 +58,7 @@ Falsifier: baseline passes while owner repeatedly sees failures → rebuild chec
 
 ## Owner-Eye Advocate
 
-One rotating member asks only: "Would Shariya call this broken? Does it block his work?"
+One rotating member asks only: "Would the owner (the human who asked) call this broken? Does it block their work?"
 Prepares max 3–5 visible deltas, plain words, one recommendation. Raw lists/FAIL packs never reach owner.
 Machine quorum never final — owner eye PASS required for ready. Eye UNJUDGED stays UNJUDGED.
 
@@ -119,3 +126,31 @@ mutation testing sparingly to measure hunt quality.
   Vague/no-location = UNADMITTABLE, reported not dropped. Controls bar: detect+classify ≥4/5
   known-bad, flag 0/5 known-good look-alikes; controls never counted in hunt total.
   Max 2 repro attempts/claim then park THEORETICAL; new defects parked separate list.
+
+
+## Single-agent mode (no subagents available)
+One agent runs seats sequentially, in writing, never merging them silently:
+Chair card → Modder → AGI Way → EBI → Ledger/Safety → Tools/Unknown →
+Reproducer → Refuter (try to kill the leading claim) → Owner-Eye Advocate →
+synthesis. Label each seat's output. The Refuter pass must be a fresh pass
+after the claim is written, not the same paragraph. State plainly:
+"single-agent simulation" — never claim independent agents ran.
+Lightweight mode (small question): card + EBI + Refuter + verdict, max ~300 words.
+Full mode: all seats + controls + proof packet. Choose by stakes, state the mode.
+
+## When NOT to use Council
+Trivial lookup, pure formatting, or a question with one checkable answer:
+answer directly. Council on everything is cost without benefit and lowers
+user satisfaction. Use Council when: stakes/irreversibility high, claims
+disputed, bug counts claimed, design trade-off with paradox, or owner triggers it.
+
+## Output contract (every Council verdict)
+1. Plain meaning first (1-3 lines a non-expert understands).
+2. Card: question / class / baseline / bar / caps / stop rule.
+3. Seat findings, dissent verbatim (never averaged away).
+4. Funnel + split counts + control score (bug work) or ranked options with
+   proof + falsifier each (decision work).
+5. Verdict: PASS / WARN / FAIL / UNKNOWN / UNJUDGED-owner-eye.
+6. What is NOT established. 7. One recommended next step + owner ruling needed.
+Never: bare bug count, presence=PASS, machine PASS replacing owner eye,
+invented precision, or hiding a failed control.

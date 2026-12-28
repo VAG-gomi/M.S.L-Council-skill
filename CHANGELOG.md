@@ -3,6 +3,10 @@ Format: Keep a Changelog. Versioning: SemVer (see `RELEASING.md`).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-28
+### Added
+- Stranger-agent audit fixes: SKILL frontmatter, single-agent + lightweight mode, when-NOT-to-use, output contract, generic owner (not hardcoded), QUICKSTART/GLOSSARY/AGENTS-snippet/FAQ, eval/ seeded task+rubric, expanded demos/lessons practice, install backup+version, stale release/CI wording fixed.
+
 ## [2.0.1] - 2026-12-28
 ### Added
 - Setup/tutorial/9 lessons/demos/data/templates/schemas/scripts/install/verification complete repository files.

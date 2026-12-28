@@ -1,9 +1,12 @@
 # Release Notes
 
-## v2.0.1 — 2026-12-28
-Complete setup, tutorial, lessons, demos, data, templates, schemas, scripts, install and verification. Tag/Release pending owner step.
+## v2.1.0 — 2026-12-28
+Stranger-agent usability: quickstart, glossary, any-agent snippet, eval self-test, single-agent mode, output contract. No benchmark claim; owner eye final.
 
-## v2.0.0 — 2026-12-28 (initial public release; tag/Release pending owner step, see RELEASING.md)
+## v2.0.1 — 2026-12-28
+Complete setup, tutorial, lessons, demos, data, templates, schemas, scripts, install and verification. Released v2.0.1 + v1.0.0; CI green.
+
+## v2.0.0 — 2026-12-28 (initial public release)
 
 M.S.L Council Skill: Council + Runtime Council skill by Shariya Kabir /
 Miss Shy Lady (M.S.L), licensed under the Apache License 2.0

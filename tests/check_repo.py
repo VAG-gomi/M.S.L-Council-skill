@@ -40,6 +40,8 @@ REQUIRED = [
     "templates/council-card.md","templates/proof-packet.md","schemas/README.md",
     "schemas/bug-claim.schema.json","scripts/README.md","scripts/install.sh",
     "scripts/verify.py","scripts/validate_data.py","scripts/demo_funnel.py",
+    "QUICKSTART.md","GLOSSARY.md","AGENTS-snippet.md","FAQ.md",
+    "eval/README.md","eval/task.md","eval/rubric.md",
 ]
 
 
