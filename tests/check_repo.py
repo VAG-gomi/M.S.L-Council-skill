@@ -43,7 +43,7 @@ REQUIRED = [
     "schemas/bug-claim.schema.json","scripts/README.md","scripts/install.sh",
     "scripts/verify.py","scripts/validate_data.py","scripts/demo_funnel.py",
     "QUICKSTART.md","GLOSSARY.md","AGENTS-snippet.md","FAQ.md","skill.yaml","eval/results.md","references/evidence-gate.md","references/runtime-gates.md","references/glossary.md","assets/proof-packet.md","data/controls.json","schemas/council-card.schema.json","schemas/funnel.schema.json","scripts/uninstall.sh","SHA256SUMS",".github/workflows/check.yml",
-    "eval/README.md","eval/task.md","eval/rubric.md","references/seats.md","references/runtime-gates.md","assets/council-card.md","agents/openai.yaml","scripts/install.ps1","scripts/check_links.py","eval/score.py","ARCHITECTURE.md","GOVERNANCE.md","SUPPORT.md","CODE_OF_CONDUCT.md","CITATION.cff",
+    "eval/README.md","eval/task.md","eval/rubric.md","references/seats.md","references/runtime-gates.md","assets/council-card.md","agents/openai.yaml","scripts/install.ps1","scripts/check_links.py","eval/score.py","ARCHITECTURE.md","GOVERNANCE.md","SUPPORT.md","CODE_OF_CONDUCT.md","CITATION.cff","INVENTORY.md",
 ]
 
 

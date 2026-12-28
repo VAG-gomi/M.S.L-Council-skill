@@ -4,7 +4,7 @@ description: Council + Runtime Council — multi-seat thinking with REAL/EDGE/TH
 license: Apache-2.0
 compatibility: Any agent that can read Markdown instructions; Python 3 optional for scripts. No network required.
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
   author: "Shariya Kabir"
 ---
 

@@ -1,5 +1,8 @@
 # Release Notes
 
+## v2.3.1 — 2026-12-28
+Inventory manifest (INVENTORY.md): exact counts/kinds/locations, stranger-verified. No rule change.
+
 ## v2.3.0 — 2026-12-28
 Reverse-engineering audit fixes. No benchmark claimed; owner eye final.
 

@@ -3,6 +3,9 @@ Format: Keep a Changelog. SemVer: RELEASING.md.
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-28
+- INVENTORY.md: exact file count, kinds, locations (should-be vs are-there manifest).
+
 ## [2.3.0] - 2026-12-28
 Reverse-engineering audit: validator mutation controls, safety annex, connection/judge, card stress, culprit/protocol, Muse skill.yaml, canonical install, real lessons/demos/eval.
 
