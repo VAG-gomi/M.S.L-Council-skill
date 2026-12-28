@@ -1,46 +1,49 @@
-# Inventory — should-be vs are-there (v2.4.0)
+# Inventory — should-be vs are-there (v2.4.1)
 
 Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itself).
-**Total: 112 files** · SHA256SUMS entries: 111 · required-by-checker: see tests/check_repo.py REQUIRED.
+**Total: 109 files** · SHA256SUMS entries: 108 · required-by-checker: see tests/check_repo.py REQUIRED.
+Structure (owner-approved): root 18 · docs 16 · duplicates canonical-only (assets/ templates, references/ glossary).
 
 ## By category
 
 | Category | Files |
 |---|---:|
-| Root docs/governance | 33 |
+| Root entry/legal/manifest | 18 |
 | Teaching | 18 |
-| Templates | 10 |
-| Data | 10 |
+| Docs guides/governance/release | 16 |
 | Executable runtime (67 agents) | 10 |
 | Verification/install | 8 |
+| GitHub/CI | 7 |
 | Evaluation | 7 |
-| GitHub/CI | 6 |
+| Data | 6 |
+| Templates (canonical) | 5 |
 | Reference | 5 |
+| Data schemas | 4 |
 | Version history | 2 |
 | Agent descriptor | 1 |
-| Docs/CI | 1 |
+| Templates pointer | 1 |
 | Verification | 1 |
 
 ## By location
 
 | Location | Files |
 |---|---:|
-| (root) | 33 |
+| (root) | 18 |
+| docs | 16 |
 | lessons | 10 |
 | runtime | 10 |
 | scripts | 8 |
+| .github | 7 |
 | eval | 7 |
-| .github | 6 |
 | data | 6 |
 | assets | 5 |
 | references | 5 |
-| templates | 5 |
 | demos | 4 |
 | schemas | 4 |
 | examples | 3 |
 | versions | 2 |
 | agents | 1 |
-| docs | 1 |
+| templates | 1 |
 | tests | 1 |
 | tutorial | 1 |
 
@@ -48,9 +51,9 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 
 | Kind | Files |
 |---|---:|
-| .md | 72 |
+| .md | 68 |
 | .json | 9 |
-| (no extension) | 7 |
+| (none) | 8 |
 | .mjs | 7 |
 | .py | 6 |
 | .yml | 4 |
@@ -60,15 +63,11 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 | .csv | 1 |
 | .ps1 | 1 |
 
-## Massive Council runtime (67 agents)
-
-- Agents: 67 = core 9 + method 14 primary + skill 21 custom + project cross-tagged (Jerusalem 7 · TinyTunes 6 · UAI 10 · Eve 4) + system advisors 16; origins owner-custom 21 · owner-successful 30 · system-advisor 16.
-- Runtime files: 10 (src 4 · test 2 · examples 1 · README 1 · DEMO_REPORT 1 · package.json 1). Tests 15/15.
-
-## Every file
+## Files
 
 - `.editorconfig`
 - `.gitattributes`
+- `.github/CODEOWNERS`
 - `.github/ISSUE_TEMPLATE/bug-claim.md`
 - `.github/ISSUE_TEMPLATE/config.yml`
 - `.github/ISSUE_TEMPLATE/feature-request.md`
@@ -76,34 +75,19 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 - `.github/dependabot.yml`
 - `.github/workflows/check.yml`
 - `.gitignore`
-- `AGENTS-snippet.md`
-- `ARCHITECTURE.md`
-- `AUTHORS.md`
 - `CHANGELOG.md`
 - `CITATION.cff`
 - `CODE_OF_CONDUCT.md`
 - `CONTRIBUTING.md`
-- `FAQ.md`
-- `GLOSSARY.md`
-- `GOVERNANCE.md`
-- `INSTALL.md`
 - `INVENTORY.md`
 - `LICENSE`
-- `MAINTAINERS.md`
 - `NOTICE`
-- `QUICKSTART.md`
 - `README.md`
-- `RELEASE_NOTES.md`
-- `RELEASING.md`
-- `ROADMAP.md`
 - `SECURITY.md`
-- `SETUP.md`
 - `SHA256SUMS`
 - `SKILL.md`
 - `SUPPORT.md`
-- `VERIFICATION.md`
 - `VERSION`
-- `VERSIONS.md`
 - `agents/openai.yaml`
 - `assets/README.md`
 - `assets/bug-claim.md`
@@ -120,6 +104,21 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 - `demos/demo-bug-hunt.md`
 - `demos/demo-controls.md`
 - `demos/demo-runtime-session.md`
+- `docs/AGENTS-snippet.md`
+- `docs/ARCHITECTURE.md`
+- `docs/AUTHORS.md`
+- `docs/FAQ.md`
+- `docs/GOVERNANCE.md`
+- `docs/INSTALL.md`
+- `docs/MAINTAINERS.md`
+- `docs/QUICKSTART.md`
+- `docs/README.md`
+- `docs/RELEASE_NOTES.md`
+- `docs/RELEASING.md`
+- `docs/ROADMAP.md`
+- `docs/SETUP.md`
+- `docs/VERIFICATION.md`
+- `docs/VERSIONS.md`
 - `docs/ci/check.yml`
 - `eval/README.md`
 - `eval/cases.md`
@@ -171,10 +170,6 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 - `skill.json`
 - `skill.yaml`
 - `templates/README.md`
-- `templates/bug-claim.md`
-- `templates/council-card.md`
-- `templates/owner-eye-packet.md`
-- `templates/proof-packet.md`
 - `tests/check_repo.py`
 - `tutorial/README.md`
 - `versions/previous/SKILL.md`

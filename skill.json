@@ -1,7 +1,7 @@
 {
   "name": "msl-council-skill",
   "display_name": "M.S.L Council Skill",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Council + Runtime Council: REAL/EDGE/THEORETICAL bug gate, finder!=judge refuter, seeded controls, funnel counting, leashed self-improvement.",
   "author": "Shariya Kabir",
   "license": "Apache-2.0",

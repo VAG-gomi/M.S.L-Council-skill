@@ -3,6 +3,9 @@ Format: Keep a Changelog. SemVer: RELEASING.md.
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-28
+- Structural reorganisation (owner-approved 112→109): root 33→18, guides/governance to docs/ (16 incl. index + CI copy), duplicate template/glossary bodies removed (canonical assets/ + references/), templates/ pointer, .github/CODEOWNERS. No rule change.
+
 ## [2.4.0] - 2026-12-28
 - Massive Council runtime merged: 67 agents (core/method/skill/project/system), simple ranking, runtime ask(), CLI, 15 tests, demo. Categorised inventory.
 

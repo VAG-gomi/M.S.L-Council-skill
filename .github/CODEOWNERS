@@ -1,0 +1,6 @@
+# Owner ruling final for skill, runtime, safety, release surfaces.
+* @VAG-gomi
+SKILL.md @VAG-gomi
+runtime/ @VAG-gomi
+SECURITY.md @VAG-gomi
+docs/RELEASING.md @VAG-gomi

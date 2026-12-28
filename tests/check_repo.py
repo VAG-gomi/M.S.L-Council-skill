@@ -18,32 +18,32 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED = [
     "README.md",
     "SKILL.md",
-    "VERSIONS.md",
+    "docs/VERSIONS.md",
     "LICENSE",
     "NOTICE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
-    "RELEASE_NOTES.md",
+    "docs/RELEASE_NOTES.md",
     "versions/upgraded/SKILL.md",
     "versions/previous/SKILL.md",
     "examples/basic-council-call.md",
     "examples/bug-hunt-funnel.md",
     "examples/runtime-council-session.md",
     "tests/check_repo.py",
-    "VERSION", "skill.json", "INSTALL.md", "RELEASING.md",
-    "docs/ci/check.yml", ".gitignore",
+    "VERSION", "skill.json", "docs/INSTALL.md", "docs/RELEASING.md",
+    "docs/ci/check.yml","docs/README.md",".github/CODEOWNERS", ".gitignore",
     ".github/ISSUE_TEMPLATE/bug-claim.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
-    "SETUP.md","VERIFICATION.md","tutorial/README.md","lessons/README.md",
+    "docs/SETUP.md","docs/VERIFICATION.md","tutorial/README.md","lessons/README.md",
     "lessons/01-triggers.md","lessons/09-owner-eye.md","demos/README.md",
     "demos/demo-bug-hunt.md","data/README.md","data/funnel.json",
     "data/council-card.json","data/calibration-ledger.csv","templates/README.md",
-    "templates/council-card.md","templates/proof-packet.md","schemas/README.md",
+    "assets/council-card.md","assets/proof-packet.md","schemas/README.md",
     "schemas/bug-claim.schema.json","scripts/README.md","scripts/install.sh",
     "scripts/verify.py","scripts/validate_data.py","scripts/demo_funnel.py",
-    "QUICKSTART.md","GLOSSARY.md","AGENTS-snippet.md","FAQ.md","skill.yaml","eval/results.md","references/evidence-gate.md","references/runtime-gates.md","references/glossary.md","assets/proof-packet.md","data/controls.json","schemas/council-card.schema.json","schemas/funnel.schema.json","scripts/uninstall.sh","SHA256SUMS",".github/workflows/check.yml",
-    "eval/README.md","eval/task.md","eval/rubric.md","references/seats.md","references/runtime-gates.md","assets/council-card.md","agents/openai.yaml","scripts/install.ps1","scripts/check_links.py","eval/score.py","ARCHITECTURE.md","GOVERNANCE.md","SUPPORT.md","CODE_OF_CONDUCT.md","CITATION.cff","INVENTORY.md","runtime/README.md","runtime/package.json","runtime/src/council.mjs","runtime/src/runtime.mjs","runtime/src/index.mjs","runtime/src/cli.mjs","runtime/test/council.test.mjs","runtime/test/runtime.test.mjs","runtime/examples/runtime.mjs","runtime/DEMO_REPORT.md",
+    "docs/QUICKSTART.md","references/glossary.md","docs/AGENTS-snippet.md","docs/FAQ.md","skill.yaml","eval/results.md","references/evidence-gate.md","references/runtime-gates.md","references/glossary.md","assets/proof-packet.md","data/controls.json","schemas/council-card.schema.json","schemas/funnel.schema.json","scripts/uninstall.sh","SHA256SUMS",".github/workflows/check.yml",
+    "eval/README.md","eval/task.md","eval/rubric.md","references/seats.md","references/runtime-gates.md","assets/council-card.md","agents/openai.yaml","scripts/install.ps1","scripts/check_links.py","eval/score.py","docs/ARCHITECTURE.md","docs/GOVERNANCE.md","SUPPORT.md","CODE_OF_CONDUCT.md","CITATION.cff","INVENTORY.md","runtime/README.md","runtime/package.json","runtime/src/council.mjs","runtime/src/runtime.mjs","runtime/src/index.mjs","runtime/src/cli.mjs","runtime/test/council.test.mjs","runtime/test/runtime.test.mjs","runtime/examples/runtime.mjs","runtime/DEMO_REPORT.md",
 ]
 
 
@@ -81,7 +81,7 @@ def check(root):
     if "UNKNOWN — no licence" in readme or "Do not assume MIT" in readme:
         failures.append("README still claims licence UNKNOWN")
 
-    versions = read(root, "VERSIONS.md")
+    versions = read(root, "docs/VERSIONS.md")
     if "Apache License 2.0" not in versions:
         failures.append("VERSIONS does not state Apache License 2.0")
     if "UNKNOWN. No licence chosen" in versions:
@@ -107,7 +107,7 @@ def check(root):
                 "examples/bug-hunt-funnel.md",
                 "examples/runtime-council-session.md",
                 "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
-                "RELEASE_NOTES.md"):
+                "docs/RELEASE_NOTES.md"):
         if len(read(root, rel).strip()) < 200:
             failures.append(f"{rel} is suspiciously short")
 
@@ -118,13 +118,13 @@ def check(root):
         failures.append("skill.json version != VERSION")
     if f"[{ver}]" not in read(root, "CHANGELOG.md"):
         failures.append("CHANGELOG missing [VERSION] heading")
-    if f"v{ver}" not in read(root, "RELEASE_NOTES.md"):
+    if f"v{ver}" not in read(root, "docs/RELEASE_NOTES.md"):
         failures.append("RELEASE_NOTES missing vVERSION heading")
     if meta.get("license") != "Apache-2.0":
         failures.append("skill.json license != Apache-2.0")
 
     # Teeth: version consistency every surface, content minima, mirrors, funnel
-    for rel in ("README.md","INSTALL.md","SKILL.md"):
+    for rel in ("README.md","docs/INSTALL.md","SKILL.md"):
         if ver not in read(root,rel): failures.append(f"{rel} version != VERSION")
     if meta.get("triggers")!=["@Active council","@active Runtime council"]: failures.append("skill.json triggers wrong")
     if meta.get("entry")!="SKILL.md": failures.append("skill.json entry wrong")
@@ -141,8 +141,9 @@ def check(root):
     import glob as _g
     practices=[(re.search(r"Practice:\*\* (.+)",pathlib.Path(f).read_text()).group(1) if re.search(r"Practice:\*\* (.+)",pathlib.Path(f).read_text()) else "") for f in sorted(_g.glob(str(root/"lessons/0*.md")))]
     if len(set(practices))<9: failures.append("lessons practice not lesson-specific")
-    for a,b in [("templates/council-card.md","assets/council-card.md"),("GLOSSARY.md","references/glossary.md")]:
-        if read(root,a)!=read(root,b): failures.append(f"mirror drift {a} != {b} (assets/GLOSSARY canonical)")
+    # canonical-only duplicates: templates/ is pointer, glossary only in references/
+    for gone in ("templates/council-card.md","templates/proof-packet.md","templates/bug-claim.md","templates/owner-eye-packet.md","GLOSSARY.md"):
+        if (root/gone).is_file(): failures.append(f"duplicate body returned: {gone} (canonical in assets/ or references/)")
     try:
         f=_json.loads(read(root,"data/funnel.json"))
         if f["real"]+f["edge"]!=f["confirmed"] or f["confirmed"]>f["deduped"] or f["deduped"]>f["claimed"]: failures.append("funnel arithmetic")
