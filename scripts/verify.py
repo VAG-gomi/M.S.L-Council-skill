@@ -13,7 +13,7 @@ listed={}
 for line in (root/"SHA256SUMS").read_text().splitlines():
  if line.strip():
   h,rel=line.split(None,1); listed[rel.strip().lstrip("*")]=h
-actual={str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and p.name!="SHA256SUMS" and "__pycache__" not in p.parts}
+actual={str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and p.name!="SHA256SUMS" and "__pycache__" not in p.parts and ".git" not in p.parts}
 bad=[rel for rel,h in listed.items() if not (root/rel).is_file() or hashlib.sha256((root/rel).read_bytes()).hexdigest()!=h]
 extra=sorted(actual-set(listed)); missing=sorted(set(listed)-actual)
 if bad or extra or missing:
