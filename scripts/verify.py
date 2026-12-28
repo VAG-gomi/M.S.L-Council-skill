@@ -4,6 +4,7 @@ root=pathlib.Path(__file__).resolve().parent.parent
 cmds=[[sys.executable,str(root/"tests/check_repo.py")],
 [sys.executable,str(root/"scripts/validate_data.py")],
 [sys.executable,str(root/"scripts/check_links.py")],
+[sys.executable,str(root/"scripts/validate_skill.py")],
 [sys.executable,str(root/"scripts/demo_funnel.py")]]
 rc=0
 for c in cmds:

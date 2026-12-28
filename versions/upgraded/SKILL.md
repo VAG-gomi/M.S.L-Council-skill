@@ -4,7 +4,7 @@ description: Council + Runtime Council — multi-seat thinking with REAL/EDGE/TH
 license: Apache-2.0
 compatibility: Any agent that can read Markdown instructions; Python 3 optional for scripts. No network required.
 metadata:
-  version: "2.4.1"
+  version: "2.5.0"
   author: "Shariya Kabir"
 ---
 
@@ -197,6 +197,8 @@ Read only what the task needs, relative to this skill root:
 - Runtime gates: [references/runtime-gates.md](references/runtime-gates.md)
 - Evidence gate: [references/evidence-gate.md](references/evidence-gate.md)
 - Glossary: [references/glossary.md](references/glossary.md)
+- Validate structure: `python3 scripts/validate_skill.py`; full verify: `python3 scripts/verify.py`
+- Runtime: `runtime/` 67 agents; eval: `eval/task.md` + `eval/rubric.md`; structure: `docs/STRUCTURE.md`
 - Templates: [assets/council-card.md](assets/council-card.md), [assets/bug-claim.md](assets/bug-claim.md), [assets/proof-packet.md](assets/proof-packet.md), [assets/owner-eye-packet.md](assets/owner-eye-packet.md)
 - Chair: publishes card, enforces caps/stop, records dissent; does not vote on verdict.
 

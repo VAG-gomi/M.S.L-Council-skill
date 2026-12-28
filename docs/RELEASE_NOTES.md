@@ -1,5 +1,8 @@
 # Release Notes
 
+## v2.5.0 — 2026-12-28
+Full complete Council skill structure per Agent Skills spec; validator + structure map. Owner eye final.
+
 ## v2.4.1 — 2026-12-28
 Structural reorganisation 112→109 files: root 18, docs 16, duplicates removed, CODEOWNERS. No rule change; owner eye final.
 

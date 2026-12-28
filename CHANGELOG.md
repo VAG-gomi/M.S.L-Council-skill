@@ -3,6 +3,9 @@ Format: Keep a Changelog. SemVer: RELEASING.md.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-28
+- Full complete skill structure per Agent Skills spec (internet-learned): docs/STRUCTURE.md mapping, scripts/validate_skill.py spec validator with seeded control, SKILL resource map. Count 113 (2 legacy template mirrors kept identical).
+
 ## [2.4.1] - 2026-12-28
 - Structural reorganisation (owner-approved 112→109): root 33→18, guides/governance to docs/ (16 incl. index + CI copy), duplicate template/glossary bodies removed (canonical assets/ + references/), templates/ pointer, .github/CODEOWNERS. No rule change.
 

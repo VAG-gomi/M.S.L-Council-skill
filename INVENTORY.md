@@ -1,38 +1,18 @@
-# Inventory — should-be vs are-there (v2.4.1)
+# Inventory — should-be vs are-there (v2.5.0)
 
 Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itself).
-**Total: 109 files** · SHA256SUMS entries: 108 · required-by-checker: see tests/check_repo.py REQUIRED.
-Structure (owner-approved): root 18 · docs 16 · duplicates canonical-only (assets/ templates, references/ glossary).
-
-## By category
-
-| Category | Files |
-|---|---:|
-| Root entry/legal/manifest | 18 |
-| Teaching | 18 |
-| Docs guides/governance/release | 16 |
-| Executable runtime (67 agents) | 10 |
-| Verification/install | 8 |
-| GitHub/CI | 7 |
-| Evaluation | 7 |
-| Data | 6 |
-| Templates (canonical) | 5 |
-| Reference | 5 |
-| Data schemas | 4 |
-| Version history | 2 |
-| Agent descriptor | 1 |
-| Templates pointer | 1 |
-| Verification | 1 |
+**Total: 113 files** · SHA256SUMS entries: 112 · required-by-checker: see tests/check_repo.py REQUIRED.
+Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 
 ## By location
 
 | Location | Files |
 |---|---:|
 | (root) | 18 |
-| docs | 16 |
+| docs | 17 |
 | lessons | 10 |
 | runtime | 10 |
-| scripts | 8 |
+| scripts | 9 |
 | .github | 7 |
 | eval | 7 |
 | data | 6 |
@@ -41,9 +21,9 @@ Structure (owner-approved): root 18 · docs 16 · duplicates canonical-only (ass
 | demos | 4 |
 | schemas | 4 |
 | examples | 3 |
+| templates | 3 |
 | versions | 2 |
 | agents | 1 |
-| templates | 1 |
 | tests | 1 |
 | tutorial | 1 |
 
@@ -51,11 +31,11 @@ Structure (owner-approved): root 18 · docs 16 · duplicates canonical-only (ass
 
 | Kind | Files |
 |---|---:|
-| .md | 68 |
+| .md | 71 |
 | .json | 9 |
 | (none) | 8 |
+| .py | 7 |
 | .mjs | 7 |
-| .py | 6 |
 | .yml | 4 |
 | .yaml | 2 |
 | .sh | 2 |
@@ -117,6 +97,7 @@ Structure (owner-approved): root 18 · docs 16 · duplicates canonical-only (ass
 - `docs/RELEASING.md`
 - `docs/ROADMAP.md`
 - `docs/SETUP.md`
+- `docs/STRUCTURE.md`
 - `docs/VERIFICATION.md`
 - `docs/VERSIONS.md`
 - `docs/ci/check.yml`
@@ -166,10 +147,13 @@ Structure (owner-approved): root 18 · docs 16 · duplicates canonical-only (ass
 - `scripts/install.sh`
 - `scripts/uninstall.sh`
 - `scripts/validate_data.py`
+- `scripts/validate_skill.py`
 - `scripts/verify.py`
 - `skill.json`
 - `skill.yaml`
 - `templates/README.md`
+- `templates/owner-eye-packet.md`
+- `templates/proof-packet.md`
 - `tests/check_repo.py`
 - `tutorial/README.md`
 - `versions/previous/SKILL.md`

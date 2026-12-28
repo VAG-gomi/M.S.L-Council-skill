@@ -1,3 +1,3 @@
 # Templates
 
-Canonical templates live in `assets/` (council-card, bug-claim, proof-packet, owner-eye-packet). This folder is a pointer only — copy from `assets/`, fill, never skip card.
+Canonical templates live in `assets/`. `owner-eye-packet.md` and `proof-packet.md` here are identical legacy mirrors (kept); council-card and bug-claim only in `assets/`.

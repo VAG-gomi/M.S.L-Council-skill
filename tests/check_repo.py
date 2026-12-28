@@ -32,7 +32,7 @@ REQUIRED = [
     "examples/runtime-council-session.md",
     "tests/check_repo.py",
     "VERSION", "skill.json", "docs/INSTALL.md", "docs/RELEASING.md",
-    "docs/ci/check.yml","docs/README.md",".github/CODEOWNERS", ".gitignore",
+    "docs/ci/check.yml","docs/README.md",".github/CODEOWNERS","docs/STRUCTURE.md","scripts/validate_skill.py","templates/owner-eye-packet.md","templates/proof-packet.md", ".gitignore",
     ".github/ISSUE_TEMPLATE/bug-claim.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
     "docs/SETUP.md","docs/VERIFICATION.md","tutorial/README.md","lessons/README.md",
@@ -142,7 +142,7 @@ def check(root):
     practices=[(re.search(r"Practice:\*\* (.+)",pathlib.Path(f).read_text()).group(1) if re.search(r"Practice:\*\* (.+)",pathlib.Path(f).read_text()) else "") for f in sorted(_g.glob(str(root/"lessons/0*.md")))]
     if len(set(practices))<9: failures.append("lessons practice not lesson-specific")
     # canonical-only duplicates: templates/ is pointer, glossary only in references/
-    for gone in ("templates/council-card.md","templates/proof-packet.md","templates/bug-claim.md","templates/owner-eye-packet.md","GLOSSARY.md"):
+    for gone in ("templates/council-card.md","templates/bug-claim.md","GLOSSARY.md"):
         if (root/gone).is_file(): failures.append(f"duplicate body returned: {gone} (canonical in assets/ or references/)")
     try:
         f=_json.loads(read(root,"data/funnel.json"))
