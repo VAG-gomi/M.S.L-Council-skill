@@ -3,6 +3,12 @@ Format: Keep a Changelog. SemVer: RELEASING.md.
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-28
+- Upgrade-mode reverse audit (5 seats): install/uninstall data-loss fixes,
+  full-bundle install incl. runtime, validator integrity/UNKNOWN/eval gates,
+  runtime word-boundary multi-route + proof-flip + error isolation + strict CLI,
+  falsified-tactics registry, gold + lightweight transcripts, docs drift fixed.
+
 ## [2.5.0] - 2026-12-28
 - Full complete skill structure per Agent Skills spec (internet-learned): docs/STRUCTURE.md mapping, scripts/validate_skill.py spec validator with seeded control, SKILL resource map. Count 113 (2 legacy template mirrors kept identical).
 
@@ -12,13 +18,10 @@ Format: Keep a Changelog. SemVer: RELEASING.md.
 ## [2.4.0] - 2026-12-28
 - Massive Council runtime merged: 67 agents (core/method/skill/project/system), simple ranking, runtime ask(), CLI, 15 tests, demo. Categorised inventory.
 
-## [2.4.0] - 2026-12-28
 - INVENTORY.md: exact file count, kinds, locations (should-be vs are-there manifest).
 
 ## [2.3.0] - 2026-12-28
 Reverse-engineering audit: validator mutation controls, safety annex, connection/judge, card stress, culprit/protocol, Muse skill.yaml, canonical install, real lessons/demos/eval.
-
-## [Unreleased]
 
 ## [2.2.0] - 2026-12-28
 ### Added

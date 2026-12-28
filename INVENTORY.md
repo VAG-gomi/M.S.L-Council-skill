@@ -1,7 +1,7 @@
-# Inventory — should-be vs are-there (v2.5.0)
+# Inventory — should-be vs are-there (v2.6.0)
 
 Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itself).
-**Total: 113 files** · SHA256SUMS entries: 112 · required-by-checker: see tests/check_repo.py REQUIRED.
+**Total: 117 files** · SHA256SUMS entries: 116 · required-by-checker: see tests/check_repo.py REQUIRED.
 Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 
 ## By location
@@ -10,17 +10,17 @@ Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 |---|---:|
 | (root) | 18 |
 | docs | 17 |
+| runtime | 11 |
 | lessons | 10 |
-| runtime | 10 |
 | scripts | 9 |
 | .github | 7 |
 | eval | 7 |
 | data | 6 |
+| references | 6 |
 | assets | 5 |
-| references | 5 |
+| examples | 5 |
 | demos | 4 |
 | schemas | 4 |
-| examples | 3 |
 | templates | 3 |
 | versions | 2 |
 | agents | 1 |
@@ -31,11 +31,11 @@ Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 
 | Kind | Files |
 |---|---:|
-| .md | 71 |
+| .md | 74 |
 | .json | 9 |
 | (none) | 8 |
+| .mjs | 8 |
 | .py | 7 |
-| .mjs | 7 |
 | .yml | 4 |
 | .yaml | 2 |
 | .sh | 2 |
@@ -110,6 +110,8 @@ Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 - `eval/task.md`
 - `examples/basic-council-call.md`
 - `examples/bug-hunt-funnel.md`
+- `examples/gold-transcript.md`
+- `examples/lightweight-call.md`
 - `examples/runtime-council-session.md`
 - `lessons/01-triggers.md`
 - `lessons/02-formation.md`
@@ -123,6 +125,7 @@ Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 - `lessons/README.md`
 - `references/README.md`
 - `references/evidence-gate.md`
+- `references/falsified-tactics.md`
 - `references/glossary.md`
 - `references/runtime-gates.md`
 - `references/seats.md`
@@ -134,6 +137,7 @@ Structure: root 18 · docs 17 · Agent Skills spec mapping in docs/STRUCTURE.md.
 - `runtime/src/council.mjs`
 - `runtime/src/index.mjs`
 - `runtime/src/runtime.mjs`
+- `runtime/test/council-upgrade.test.mjs`
 - `runtime/test/council.test.mjs`
 - `runtime/test/runtime.test.mjs`
 - `schemas/README.md`

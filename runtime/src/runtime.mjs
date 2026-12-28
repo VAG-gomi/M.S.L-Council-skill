@@ -41,11 +41,20 @@ function slim(resultAgent, rank) {
  *   limit   max ranked suggestions returned per ask (default: all PASS)
  *   history max remembered asks (default: 50; 0 disables)
  */
-export function createRuntimeCouncil({ agents = null, all = false, limit = Infinity, history = 50 } = {}) {
+export function createRuntimeCouncil(opts = {}) {
+  if (!opts || typeof opts !== "object" || Array.isArray(opts)) throw new TypeError("options must be an object");
+  const { agents = null, all = false, limit = Infinity, history = 50 } = opts;
+  if (agents !== null && !Array.isArray(agents)) throw new TypeError("agents must be an array or null");
+  if (typeof all !== "boolean") throw new TypeError("all must be boolean");
+  if (!(limit === Infinity || (Number.isInteger(limit) && limit >= 0))) throw new TypeError("limit must be a non-negative integer or Infinity");
+  if (!(Number.isInteger(history) && history >= 0)) throw new TypeError("history must be a non-negative integer");
   const asks = [];
   let sequence = 0;
 
   function ask(question, options = {}) {
+    if (!options || typeof options !== "object" || Array.isArray(options)) throw new TypeError("options must be an object");
+    if (options.all !== undefined && typeof options.all !== "boolean") throw new TypeError("all must be boolean");
+    if (options.limit !== undefined && !(options.limit === Infinity || (Number.isInteger(options.limit) && options.limit >= 0))) throw new TypeError("limit must be a non-negative integer or Infinity");
     if (typeof question !== "string" || !question.trim())
       throw new TypeError("council.ask(question): question must be a non-empty string");
     const result = runCouncil(question, {
@@ -54,6 +63,7 @@ export function createRuntimeCouncil({ agents = null, all = false, limit = Infin
     });
     const byId = Object.fromEntries(result.agents.map(a => [a.id, a]));
     const rankedAll = result.ranked.map((r, i) => slim(byId[r.id], i + 1));
+    // duplicate ids are rejected in runCouncil, so byId cannot collapse identity
     const max = options.limit ?? limit;
     const ranked = Number.isFinite(max) ? rankedAll.slice(0, Math.max(0, max)) : rankedAll;
     const answer = {
@@ -81,7 +91,7 @@ export function createRuntimeCouncil({ agents = null, all = false, limit = Infin
     ask,
     history: () => [...asks],
     roster: () => ({
-      agents: (agents ?? AGENTS).length,
+      agents: (agents ?? AGENTS).length, // validated array above
       councils: Object.keys(COUNCILS),
     }),
     reset: () => { asks.length = 0; sequence = 0; },

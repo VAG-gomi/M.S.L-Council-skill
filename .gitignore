@@ -3,3 +3,12 @@ __pycache__/
 .DS_Store
 *.zip
 .muse-github-snapshot-sync.json
+
+.env*
+*.bak-*
+*.uninstalled-*
+node_modules/
+*.pem
+*.key
+id_rsa*
+credentials*

@@ -1,16 +1,17 @@
 # Security Policy
 
 ## Scope
-This repository is a skill document set: Markdown guidance plus a local
-repository check script (`tests/check_repo.py`). It contains no credentials,
-tokens, or private data, and the check script makes no network calls.
+Executable surface: Markdown guidance; Python scripts in `scripts/` + `tests/`
+(install/uninstall copy/move files — dest-guarded, see scripts); Node runtime
+in `runtime/` (zero dependencies, no network); eval scorer. No credentials,
+tokens, or private data; no network calls in code.
 
 ## Reporting a problem
 - Do not open a public issue containing secrets, credentials, or private
   data. Redact them first.
-- For a suspected security problem in the check script or documents, open a
-  GitHub issue describing the class of problem, the affected file, and a
-  minimal reproduction without sensitive values.
+- For a suspected security problem, prefer GitHub private vulnerability
+  reporting (Security tab) if enabled; do not publish an exploit recipe in a
+  public issue before a fix. Public issues: class + affected file only.
 - Classify the claim REAL / EDGE / THEORETICAL per `SKILL.md`; unreproduced
   suspicions are hypotheses, not confirmed vulnerabilities.
 

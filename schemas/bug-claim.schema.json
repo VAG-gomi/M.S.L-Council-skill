@@ -4,7 +4,8 @@
   "type": "object",
   "properties": {
     "id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "class": {
       "enum": [
@@ -14,19 +15,24 @@
       ]
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "evidence": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "root_cause": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [
     "id",
     "class",
-    "title"
+    "title",
+    "evidence",
+    "root_cause"
   ],
   "additionalProperties": false
 }

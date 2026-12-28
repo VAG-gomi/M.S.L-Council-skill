@@ -8,3 +8,5 @@
    Expect funnel + REAL/EDGE/hypotheses split + control score, never a bare count.
 5. Self-test your agent: `eval/README.md` (seeded exercise, scored rubric).
 Lightweight vs full mode and when NOT to use Council: see SKILL.md.
+
+Gold transcript to compare against: examples/gold-transcript.md. Runtime (optional) needs Node >=18.

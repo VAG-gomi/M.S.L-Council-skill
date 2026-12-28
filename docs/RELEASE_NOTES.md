@@ -1,4 +1,7 @@
-# Release Notes
+# Release notes
+## v2.6.0 — 2026-12-28
+Upgrade-mode reverse audit fixes: install safety, validator false-PASS killed,
+runtime hardening. Stranger performance/satisfaction UNJUDGED; owner eye final.
 
 ## v2.5.0 — 2026-12-28
 Full complete Council skill structure per Agent Skills spec; validator + structure map. Owner eye final.

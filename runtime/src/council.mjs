@@ -167,16 +167,18 @@ export const COUNCILS={
  system:{name:"System Advisor Council",tier:"system"},
 };
 const ROUTES=[
- [/autonom|discover|jerusalem|hold|proof|investigat/i,["core","method","skill","project-jerusalem","system"]],
- [/tinytune|ear|audio|music|grammar/i,["core","method","skill","project-tinytunes"]],
- [/animat|uai|avatar|motion|renderer|purpose|newborn/i,["core","method","skill","project-uai"]],
- [/\beve\b|eva|fact|reactive|level/i,["core","method","skill","project-eve"]],
- [/document|research|schedule|goal|task|file|translat|transcri/i,["core","system"]],
- [/skill|method|council|modder|ledger/i,["core","method","skill","system"]],
+ [/\b(autonomous|autonomy|discovery|jerusalem|detain|detention|investigat\w*)\b/i,["core","method","skill","project-jerusalem","system"]],
+ [/\b(tinytunes|audio|music|grammar|ear-training|listening)\b/i,["core","method","skill","project-tinytunes"]],
+ [/\b(animation|animat\w*|uai|avatar|renderer|newborn)\b/i,["core","method","skill","project-uai"]],
+ [/\b(eve|eva|reactive)\b/i,["core","method","skill","project-eve"]],
+ [/\b(document|documents|research|schedule|goal|task|file|translate|transcribe)\b/i,["core","system"]],
+ [/\b(skill|method|council|modder|ledger)\b/i,["core","method","skill","system"]],
 ];
 export function routeQuestion(question){
- const hit=ROUTES.find(([re])=>re.test(question));
- return hit?hit[1]:["core","method"];
+ if(typeof question!=="string"||!question.trim())throw new TypeError("question must be a non-empty string");
+ const hits=ROUTES.filter(([re])=>re.test(question)).map(([,c])=>c);
+ if(!hits.length)return["core","method"];
+ return[...new Set(hits.flat())];
 }
 export const CONFLICTS=[
  {a:"investigator",b:"unknown",tension:"Search more vs claim less.",resolution:"UNKNOWN governs wording; Investigator governs search."},
@@ -191,14 +193,29 @@ export const CONFLICTS=[
  {a:"repository-audit",b:"revision",tension:"Audit completeness vs preserve operative text.",resolution:"Both: roster reconciled AND prior bounds carried forward."},
 ];
 export function runAgent(agent){
- const fn=typeof agent.proof==='function'?agent.proof:P[agent.proof];const r1=fn(),r2=fn();
- const reproducible=hash(r1.evidence)===hash(r2.evidence);
- return{id:agent.id,name:agent.name,origin:agent.origin,tier:agent.tier,councils:agent.councils,
-  viewpoint:agent.viewpoint,suggestion:agent.suggestion,falsifier:agent.falsifier,bound:agent.bound,
-  proof:{pass:r1.pass,evidence:r1.evidence,evidenceHash:hash(r1.evidence),reproducible},
-  proofScore:(r1.pass?agent.proofWeight:0)+(reproducible?2:0)};
+ const base={id:agent?.id,name:agent?.name,origin:agent?.origin,tier:agent?.tier,councils:[...(agent?.councils??[])],
+  viewpoint:agent?.viewpoint,suggestion:agent?.suggestion,falsifier:agent?.falsifier,bound:agent?.bound};
+ try{
+  if(!agent||typeof agent.id!=="string"||!agent.id)throw new TypeError("agent id must be non-empty string");
+  if(typeof agent.proofWeight!=="number"||!Number.isFinite(agent.proofWeight))throw new TypeError("proofWeight must be finite number");
+  const fn=typeof agent.proof==='function'?agent.proof:P[agent.proof];
+  if(typeof fn!=="function")throw new TypeError(`unknown proof: ${agent.proof}`);
+  const r1=fn(),r2=fn();
+  if(!r1||typeof r1.pass!=="boolean"||!r2||typeof r2.pass!=="boolean")throw new TypeError("proof must return {pass:boolean,evidence}");
+  const reproducible=r1.pass===r2.pass&&hash(r1.evidence)===hash(r2.evidence);
+  return{...base,proof:{pass:r1.pass,evidence:r1.evidence,evidenceHash:hash(r1.evidence),reproducible},
+   proofScore:(r1.pass?agent.proofWeight:0)+(reproducible?2:0)};
+ }catch(e){
+  return{...base,proof:{pass:false,evidence:{error:String(e?.message??e)},evidenceHash:hash({error:String(e?.message??e)}),reproducible:false},proofScore:0,error:String(e?.message??e)};
+ }
 }
 export function runCouncil(question,{all=false,agents=null}={}){
+ if(typeof question!=="string"||!question.trim())throw new TypeError("question must be a non-empty string");
+ if(typeof all!=="boolean")throw new TypeError("all must be boolean");
+ if(agents!==null&&!Array.isArray(agents))throw new TypeError("agents must be an array or null");
+ const roster=agents??AGENTS;
+ const ids=roster.map(a=>a?.id);
+ if(new Set(ids).size!==ids.length)throw new TypeError("duplicate agent ids in roster");
  const routed=all?Object.keys(COUNCILS):routeQuestion(question);
  const selected=agents??(all?AGENTS:AGENTS.filter(a=>a.councils.some(c=>routed.includes(c))));
  // Owner ranking rule, very simple first to end:
@@ -206,22 +223,23 @@ export function runCouncil(question,{all=false,agents=null}={}){
  const results=selected.map(runAgent);
  const passed=results.filter(r=>r.proof.pass&&r.proof.reproducible);
  const discarded=results.filter(r=>!(r.proof.pass&&r.proof.reproducible))
-   .map(r=>({id:r.id,reason:!r.proof.pass?"proof FAIL":"proof not reproducible",taken:false}));
+   .map(r=>({id:r.id,reason:r.error?`proof error: ${r.error}`:!r.proof.pass?"proof FAIL":"proof not reproducible",taken:false}));
  const ranked=[...passed].sort((x,y)=>y.proofScore-x.proofScore||x.id.localeCompare(y.id));
  const byId=Object.fromEntries(results.map(r=>[r.id,r]));
  const conflictMap=CONFLICTS.filter(c=>byId[c.a]&&byId[c.b]).map(c=>({...c,aScore:byId[c.a].proofScore,bScore:byId[c.b].proofScore}));
- const counts={totalRoster:AGENTS.length,routedAgents:results.length,
-  byOrigin:Object.fromEntries([...new Set(AGENTS.map(a=>a.origin))].map(o=>[o,AGENTS.filter(a=>a.origin===o).length])),
-  byTier:Object.fromEntries([...new Set(AGENTS.map(a=>a.tier))].map(t=>[t,AGENTS.filter(a=>a.tier===t).length])),
-  byCouncil:Object.fromEntries(Object.keys(COUNCILS).map(c=>[c,AGENTS.filter(a=>a.councils.includes(c)).length]))};
- const allProofsPass=results.every(r=>r.proof.pass&&r.proof.reproducible);
+ const counts={totalRoster:roster.length,routedAgents:results.length,
+  byOrigin:Object.fromEntries([...new Set(roster.map(a=>a.origin))].map(o=>[o,roster.filter(a=>a.origin===o).length])),
+  byTier:Object.fromEntries([...new Set(roster.map(a=>a.tier))].map(t=>[t,roster.filter(a=>a.tier===t).length])),
+  byCouncil:Object.fromEntries(Object.keys(COUNCILS).map(c=>[c,roster.filter(a=>(a.councils??[]).includes(c)).length]))};
+ const allProofsPass=results.length>0&&results.every(r=>r.proof.pass&&r.proof.reproducible);
  return{question,coordinator:"Muse coordinator: routes question to relevant councils, executes every routed agent proof twice, keeps conflicts, ranks by proof, owner eye final.",
   routedCouncils:routed,counts,agents:results,ranked:ranked.map(r=>({id:r.id,proofScore:r.proofScore})),
   topSuggestion:ranked[0]?.suggestion??null,taken:ranked[0]?{id:ranked[0].id,suggestion:ranked[0].suggestion}:null,discarded,conflictMap,allProofsPass,
   verdict:ranked.length?"Pass-only ranking: top taken, fails discarded/not taken. Strong autonomous discovery remains UNKNOWN until loop selects domain+invariant itself and finds a real original defect.":"No suggestion passed proof: nothing taken."};
 }
+const esc=s=>String(s??"").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])).replace(/^#/gm,"\\#");
 export function renderReport(result){
- const L=[`# Muse Massive Council — run`,``,`**Question:** ${result.question}`,``,
+ const L=[`# Muse Massive Council — run`,``,`**Question:** ${esc(result.question)}`,``,
  `**Coordinator:** ${result.coordinator}`,``,
  `**Routed councils:** ${result.routedCouncils.join(", ")}`,``,
  `**Roster:** ${result.counts.totalRoster} agents total, ${result.counts.routedAgents} routed. Origins: ${JSON.stringify(result.counts.byOrigin)}. Tiers: ${JSON.stringify(result.counts.byTier)}. Councils: ${JSON.stringify(result.counts.byCouncil)}.`,``,

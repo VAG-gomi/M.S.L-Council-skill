@@ -45,12 +45,15 @@
     }
   },
   "required": [
+    "admissible",
     "claimed",
     "confirmed",
     "controls",
     "deduped",
     "edge",
+    "fixed",
     "real",
+    "reverified",
     "theoretical_parked"
   ],
   "additionalProperties": false

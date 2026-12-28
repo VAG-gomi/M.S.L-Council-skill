@@ -11,6 +11,20 @@ def check(root):
     m=re.match(r"---\n(.*?)\n---\n",t,re.S)
     if not m: return f+["no YAML frontmatter"]
     fm=m.group(1)
+    if "\t" in fm: f.append("frontmatter contains tab indent")
+    keys=[ln.split(":")[0] for ln in fm.splitlines() if re.match(r"^[A-Za-z_][\w-]*:",ln)]
+    if len(keys)!=len(set(keys)): f.append("frontmatter duplicate keys")
+    for ln in fm.splitlines():
+        if ln.count('"')%2==1: f.append("frontmatter unclosed quote"); break
+    ver=(root/"VERSION").read_text().strip() if (root/"VERSION").is_file() else None
+    mv=re.search(r'version:\s*"?([0-9.]+)"?',fm)
+    if ver and (not mv or mv.group(1)!=ver): f.append("frontmatter metadata version != VERSION")
+    if "license: Apache-2.0" not in fm: f.append("license not Apache-2.0")
+    for sec in ("## Formation","## Bug admission gate","## Finder","## Seeded controls","## Output contract"):
+        if sec not in t: f.append(f"SKILL.md missing section {sec}")
+    if len(t.split())<800: f.append("SKILL.md suspiciously thin (<800 words)")
+    oy=root/"agents/openai.yaml"
+    if oy.is_file() and (":::" in oy.read_text() or "\t" in oy.read_text()): f.append("agents/openai.yaml malformed")
     name=re.search(r"^name:\s*(.+)$",fm,re.M); desc=re.search(r"^description:\s*(.+)$",fm,re.M)
     if not name: f.append("name missing")
     elif not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",name.group(1).strip()) or len(name.group(1).strip())>64: f.append("name not kebab-case <=64")

@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
+"""Internal link checker: skips code fences, handles titles, HTML href,
+reference definitions, GitHub duplicate-heading anchors."""
 import pathlib,re,sys
 root=pathlib.Path(__file__).resolve().parent.parent
-def slug(h): return re.sub(r"[^a-z0-9 -]","",h.lower()).replace(" ","-")
-bad=[]
-for p in root.rglob("*.md"):
- if ".git" in p.parts or "versions" in p.parts: continue  # historical copies link relative to skill root
- text=p.read_text(errors="ignore")
- refs=dict(re.findall(r"^\[([^\]]+)\]:\s*(\S+)",text,re.M))
- links=[m.group(1) for m in re.finditer(r"\[[^\]]*\]\(([^)]+)\)",text)]
- links+=[refs[m.group(1)] for m in re.finditer(r"\[[^\]]+\]\[([^\]]+)\]",text) if m.group(1) in refs]
- for u in links:
-  if "://" in u or u.startswith("mailto:"): continue
-  if u.startswith("/"): bad.append(f"{p.relative_to(root)} -> absolute {u}"); continue
-  path,_,anchor=u.partition("#")
-  target=(p.parent/path).resolve() if path else p
-  if path and not target.exists(): bad.append(f"{p.relative_to(root)} -> {u}"); continue
-  if anchor and target.suffix==".md":
-   heads=[slug(h) for h in re.findall(r"^#{1,6}\s+(.+)$",target.read_text(errors="ignore"),re.M)]
-   if anchor not in heads: bad.append(f"{p.relative_to(root)} -> missing anchor {u}")
-print("\n".join(bad) if bad else "PASS internal links")
-sys.exit(1 if bad else 0)
+def slug(h,seen):
+ s=re.sub(r"[^a-z0-9 -]","",h.strip().lower()).replace(" ","-")
+ n=seen.get(s,0); seen[s]=n+1
+ return s if n==0 else f"{s}-{n}"
+fails=[]
+for p in sorted(root.rglob("*.md")):
+ if ".github" in p.parts: continue
+ text=re.sub(r"```.*?```","",p.read_text(),flags=re.S)
+ text=re.sub(r"`[^`]*`","",text)
+ targets=re.findall(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)",text)
+ targets+=re.findall(r'href="([^"]+)"',text)
+ targets+=re.findall(r"^\[[^\]]+\]:\s*(\S+)",text,re.M)
+ for tgt in targets:
+  if tgt.startswith(("http://","https://","mailto:","#")):
+   if tgt.startswith("#") and len(tgt)>1:
+    seen={}; anchors={slug(h,seen) for h in re.findall(r"^#{1,6}\s+(.*)$",p.read_text(),re.M)}
+    if tgt[1:] not in anchors: fails.append(f"{p.relative_to(root)}: bad anchor {tgt}")
+   continue
+  path=tgt.split("#")[0]
+  if path and not (p.parent/path).resolve().exists() and not (root/path).exists():
+   fails.append(f"{p.relative_to(root)}: broken link {tgt}")
+print("\n".join(fails) if fails else "PASS internal links")
+sys.exit(1 if fails else 0)

@@ -4,16 +4,25 @@
   "type": "object",
   "properties": {
     "question": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "class": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "REAL",
+        "EDGE",
+        "THEORETICAL",
+        "decision"
+      ]
     },
     "baseline": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "bar": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "stop": {
       "type": "string"
@@ -29,7 +38,8 @@
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "minItems": 1
     }
   },
   "required": [

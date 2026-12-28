@@ -25,6 +25,6 @@ find . -type f ! -name SHA256SUMS ! -name '*.zip' -print0 | sort -z | xargs -0 s
 ```
 
 ## Release steps
-Push main, verify remote=local + CI green, then create tag+Release v2.3.0 (browser/owner step;
+Push main, verify remote=local + CI green, then create tag+Release vX.Y.Z (current VERSION) (browser/owner step;
 connector cannot create tags/releases/workflows). Until release exists, do not claim it.
 Checksums exclude .git: `find . -path ./.git -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS`

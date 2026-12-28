@@ -5,3 +5,9 @@ THEORETICAL parked (marketplace, multi-model routing, stranger calibration, work
 Controls: seeded validator mutations 6/6 incorrectly PASS in v2.2.0 (controls FAILED -> PASS discarded);
 v2.3.0 validators must catch them (see tests/check_repo.py mutation controls).
 No performance benchmark claimed; stranger satisfaction UNJUDGED until independent agent + owner judge.
+
+## v2.6.0 upgrade-mode reverse audit (2026-12-28)
+5 seats, funnel: claimed root causes deduped across seats -> REAL install
+data-loss, validator false-PASS, runtime routing/proof/CLI defects reproduced
+-> fixed -> re-verified (verify.py integrity+controls, runtime tests).
+Stranger satisfaction/performance still UNJUDGED; owner eye final.

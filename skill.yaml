@@ -1,4 +1,5 @@
 name: council_runtime
+version: "2.6.0"
 title: Council + Runtime Council
 description: "Council + Runtime Council evidence-gated thinking: @Active council / @active Runtime council triggers, REAL/EDGE/THEORETICAL gate, finder!=judge refuter, seeded controls, funnel counting, owner-eye final."
 include_in_prompt: true
