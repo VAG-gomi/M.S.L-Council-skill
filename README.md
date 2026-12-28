@@ -12,5 +12,21 @@ Council + Runtime Council skill by Shariya Kabir / Miss Shy Lady (M.S.L).
 
 See `VERSIONS.md` for the change record.
 
+## Repository contents
+- `SKILL.md` — current upgraded skill.
+- `versions/` — upgraded and previous (labelled reconstruction) formations.
+- `examples/` — worked Council call, bug-hunt funnel, Runtime Council session.
+- `tests/check_repo.py` — repository checks (run: `python3 tests/check_repo.py`).
+- `CHANGELOG.md`, `RELEASE_NOTES.md` — change and release records.
+- `CONTRIBUTING.md`, `SECURITY.md` — contribution and security policy.
+- `LICENSE`, `NOTICE` — Apache-2.0 licence and copyright notice.
+
+## Core rules (summary)
+- Bug claims are classified REAL / EDGE / THEORETICAL and never merged into a bare count.
+- Finder ≠ judge: an independent reproducer and a rotating refuter test every claim.
+- Seeded known-bad / known-good controls run in every hunt; failed controls make the verdict UNKNOWN.
+- Visible baseline first; owner eye is the final judge and is never replaced by machine quorum.
+- Self-improvement is leashed: recursion in thinking, never in authority; adoption needs owner ruling.
+
 ## Licence
-UNKNOWN — no licence chosen yet. Owner ruling needed before public reuse terms are granted. Do not assume MIT or any other licence.
+Apache License 2.0. Copyright 2026 Shariya Kabir. See `LICENSE`.

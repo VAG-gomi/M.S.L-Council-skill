@@ -1,0 +1,31 @@
+# Release Notes
+
+## Initial public release — 2026-12-28
+
+M.S.L Council Skill: Council + Runtime Council skill by Shariya Kabir /
+Miss Shy Lady (M.S.L), licensed under the Apache License 2.0
+(copyright 2026 Shariya Kabir).
+
+### Included
+- **Upgraded formation (current)** — `SKILL.md`:
+  REAL/EDGE/THEORETICAL bug admission gate, finder ≠ judge refuter,
+  seeded known-bad/known-good controls, visible baseline first,
+  Owner-Eye Advocate, funnel counting, leashed self-improvement loop
+  (recursion in thinking, never in authority).
+- **Previous formation** — `versions/previous/SKILL.md`, preserved as an
+  honestly labelled reconstruction, not a byte-original.
+- **Examples** — basic Council call, bug-hunt funnel, Runtime Council session.
+- **Checks** — `tests/check_repo.py` verifies repository structure,
+  licence, triggers, version identity, and documentation honesty.
+- **Governance** — `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`,
+  `VERSIONS.md`.
+
+### Triggers
+- `@Active council` — activate Council thinking for that work.
+- `@active Runtime council` — Runtime Council starts working live during the run.
+
+### Known bounds
+- The previous formation is a reconstruction; its byte-original was not retained.
+- Owner eye remains the final judge; no machine verdict in this repository
+  replaces it.
+- Formation, authority, quorum, veto, or trigger changes require owner ruling.

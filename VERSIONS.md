@@ -17,4 +17,5 @@ protocol. Preserved here as labelled reconstruction (see
 `versions/previous/SKILL.md`); byte-original not retained — recorded honestly.
 
 ## Licence
-UNKNOWN. No licence chosen; owner ruling needed.
+Apache License 2.0, ruled by owner 2026-12-28. Copyright 2026 Shariya Kabir.
+See `LICENSE`.
