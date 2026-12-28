@@ -2,7 +2,7 @@
   {
     "id": "BUG-001",
     "class": "REAL",
-    "title": "Mira hidden, studio opened avatar",
+    "title": "Saved project hidden, app opened default",
     "evidence": "owner observed",
     "root_cause": "saved project not opened by default"
   },

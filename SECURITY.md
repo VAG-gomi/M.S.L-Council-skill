@@ -21,3 +21,8 @@ tokens, or private data, and the check script makes no network calls.
   re-run and the funnel (claimed → reproduced → confirmed → fixed →
   re-verified) is reported with the fix.
 - No silent drops: excluded or untested areas are named in the report.
+
+## Incident playbook (accidental exposure)
+Stop further sharing; disclose to owner immediately; revoke/rotate exposed credentials;
+owner-step history purge where needed; bound affected claims (no proof claim from exposed material)
+until owner accepts the bound in their own words. Treat unknown-retention upload as disclosed.

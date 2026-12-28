@@ -18,6 +18,9 @@
     },
     "evidence": {
       "type": "string"
+    },
+    "root_cause": {
+      "type": "string"
     }
   },
   "required": [
@@ -25,5 +28,5 @@
     "class",
     "title"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

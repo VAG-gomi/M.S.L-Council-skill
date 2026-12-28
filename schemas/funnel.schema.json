@@ -4,24 +4,54 @@
   "type": "object",
   "properties": {
     "claimed": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 0
     },
     "deduped": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 0
     },
     "confirmed": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 0
     },
     "fixed": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 0
     },
     "reverified": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 0
+    },
+    "real": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "edge": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "theoretical_parked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "admissible": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": true
     }
   },
   "required": [
     "claimed",
-    "confirmed"
+    "confirmed",
+    "controls",
+    "deduped",
+    "edge",
+    "real",
+    "theoretical_parked"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

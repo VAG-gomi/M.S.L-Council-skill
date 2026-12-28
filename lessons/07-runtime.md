@@ -1,11 +1,13 @@
-# Lesson 07-runtime — Runtime Council
+# Lesson 07-runtime
 
-**Think:** Live gates scope→baseline→controls→refutation→funnel→owner-eye. Presence of tool never PASS.
+**Think:** Runtime gates live during run, caps/stop.
 
-**Do:** apply on one small named question; write card first (templates/council-card.md).
+**Do:** Apply it on one small real question; write card first.
 
-**Check:** evidence labelled OBSERVED/INFERRED/UNKNOWN; refutation attempted before PASS.
+**Practice:** Run a capped hunt cap 5; stop at cap, triage.
 
-**Avoid drift:** bare counts, self-adoption, presence=PASS, spending owner eye unasked.
+**Pass check:** Cap honoured, funnel + controls + dissent in packet.
 
-**Practice:** run this lesson on one small real question from your own work; write the card, attempt refutation, label evidence. **Pass check:** a stranger reading your output can tell what was OBSERVED, what is UNKNOWN, and what the owner must still judge.
+**Common wrong answer:** bare count, presence=PASS, self-adoption, spending owner eye unasked.
+
+**Avoid drift:** label OBSERVED/INFERRED/UNKNOWN; refutation before PASS.

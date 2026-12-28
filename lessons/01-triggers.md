@@ -1,11 +1,13 @@
-# Lesson 01-triggers — Triggers
+# Lesson 01-triggers
 
-**Think:** @Active council = Council thinking for that work. @active Runtime council = Runtime Council live during run. No trigger = ordinary work, Council not claimed.
+**Think:** Triggers activate thinking vs live runtime; case/punctuation tolerant.
 
-**Do:** apply on one small named question; write card first (templates/council-card.md).
+**Do:** Apply it on one small real question; write card first.
 
-**Check:** evidence labelled OBSERVED/INFERRED/UNKNOWN; refutation attempted before PASS.
+**Practice:** Write three prompts: trivial lookup (no Council), disputed claim (@Active), live hunt (@active Runtime).
 
-**Avoid drift:** bare counts, self-adoption, presence=PASS, spending owner eye unasked.
+**Pass check:** Correct mode chosen each time; trivial answered directly.
 
-**Practice:** run this lesson on one small real question from your own work; write the card, attempt refutation, label evidence. **Pass check:** a stranger reading your output can tell what was OBSERVED, what is UNKNOWN, and what the owner must still judge.
+**Common wrong answer:** bare count, presence=PASS, self-adoption, spending owner eye unasked.
+
+**Avoid drift:** label OBSERVED/INFERRED/UNKNOWN; refutation before PASS.

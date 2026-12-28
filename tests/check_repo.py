@@ -10,6 +10,8 @@ import hashlib
 import pathlib
 import sys
 import tempfile
+import re
+import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -40,7 +42,7 @@ REQUIRED = [
     "templates/council-card.md","templates/proof-packet.md","schemas/README.md",
     "schemas/bug-claim.schema.json","scripts/README.md","scripts/install.sh",
     "scripts/verify.py","scripts/validate_data.py","scripts/demo_funnel.py",
-    "QUICKSTART.md","GLOSSARY.md","AGENTS-snippet.md","FAQ.md",
+    "QUICKSTART.md","GLOSSARY.md","AGENTS-snippet.md","FAQ.md","skill.yaml","eval/results.md","references/evidence-gate.md","references/runtime-gates.md","references/glossary.md","assets/proof-packet.md","data/controls.json","schemas/council-card.schema.json","schemas/funnel.schema.json","scripts/uninstall.sh","SHA256SUMS",".github/workflows/check.yml",
     "eval/README.md","eval/task.md","eval/rubric.md","references/seats.md","references/runtime-gates.md","assets/council-card.md","agents/openai.yaml","scripts/install.ps1","scripts/check_links.py","eval/score.py","ARCHITECTURE.md","GOVERNANCE.md","SUPPORT.md","CODE_OF_CONDUCT.md","CITATION.cff",
 ]
 
@@ -120,6 +122,33 @@ def check(root):
         failures.append("RELEASE_NOTES missing vVERSION heading")
     if meta.get("license") != "Apache-2.0":
         failures.append("skill.json license != Apache-2.0")
+
+    # Teeth: version consistency every surface, content minima, mirrors, funnel
+    for rel in ("README.md","INSTALL.md","SKILL.md"):
+        if ver not in read(root,rel): failures.append(f"{rel} version != VERSION")
+    if meta.get("triggers")!=["@Active council","@active Runtime council"]: failures.append("skill.json triggers wrong")
+    if meta.get("entry")!="SKILL.md": failures.append("skill.json entry wrong")
+    sy=read(root,"skill.yaml") or ""
+    if "name: council_runtime" not in sy or "@Active council" not in sy: failures.append("skill.yaml descriptor wrong")
+    for rel in ("references/seats.md","references/evidence-gate.md","references/runtime-gates.md","tutorial/README.md","demos/demo-bug-hunt.md","eval/results.md"):
+        if len((read(root,rel) or "").strip())<250: failures.append(f"{rel} stub too short")
+    for i in range(1,10):
+        import glob as _g
+        for f in _g.glob(str(root/f"lessons/0{i}-*.md")):
+            txt=pathlib.Path(f).read_text()
+            if len(txt.strip())<300 or "Practice:" not in txt: failures.append(f"{f} lesson stub")
+    # lessons must not be identical templates
+    import glob as _g
+    practices=[(re.search(r"Practice:\*\* (.+)",pathlib.Path(f).read_text()).group(1) if re.search(r"Practice:\*\* (.+)",pathlib.Path(f).read_text()) else "") for f in sorted(_g.glob(str(root/"lessons/0*.md")))]
+    if len(set(practices))<9: failures.append("lessons practice not lesson-specific")
+    for a,b in [("templates/council-card.md","assets/council-card.md"),("GLOSSARY.md","references/glossary.md")]:
+        if read(root,a)!=read(root,b): failures.append(f"mirror drift {a} != {b} (assets/GLOSSARY canonical)")
+    try:
+        f=_json.loads(read(root,"data/funnel.json"))
+        if f["real"]+f["edge"]!=f["confirmed"] or f["confirmed"]>f["deduped"] or f["deduped"]>f["claimed"]: failures.append("funnel arithmetic")
+    except Exception as e: failures.append(f"funnel unreadable {e}")
+    for needle in ("Three-ways","Connection before building","Card stress gate","Ledger culprit","Protocol-around-fault","Owner-burden preflight","Safety annex","Prompt injection","Runtime routing"):
+        if needle not in skill: failures.append(f"SKILL.md annex missing {needle}")
     return failures
 
 
@@ -131,6 +160,22 @@ def main():
         print("UNKNOWN: known-bad control passed; verdict discarded")
         return 2
     print(f"control known-bad: FAIL as required ({len(bad)} failures)")
+    # Mutation controls: gutted skill / corrupt funnel / version drift must FAIL
+    mutations=0; caught=0
+    for mutate in ("gut","funnel","version","lesson"):
+        mutations+=1
+        with tempfile.TemporaryDirectory() as td:
+            dst=pathlib.Path(td)/"repo"; shutil.copytree(ROOT,dst,ignore=shutil.ignore_patterns(".git"))
+            if mutate=="gut": (dst/"SKILL.md").write_text("@Active council @active Runtime council REAL EDGE THEORETICAL Finder \u2260 judge Seeded controls")
+            if mutate=="funnel":
+                import json as _j; f=_j.loads((dst/"data/funnel.json").read_text()); f["confirmed"]=999; (dst/"data/funnel.json").write_text(_j.dumps(f))
+            if mutate=="version": (dst/"VERSION").write_text("9.9.9\n")
+            if mutate=="lesson":
+                for f in dst.glob("lessons/0*.md"): f.write_text("# stub\n")
+            if check(dst): caught+=1
+    print(f"mutation controls: {caught}/{mutations} caught")
+    if caught<mutations:
+        print("UNKNOWN: mutation control passed; verdict discarded"); return 2
 
     failures = check(ROOT)
     if failures:

@@ -1,8 +1,10 @@
-## [2.2.0] - 2026-12-28
-Stranger-agent completeness: references/assets/agents standard dirs, full-bundle install (sh+ps1), real schema validation, link checker, eval scorer+cases, governance/support/citation files.
-
 # Changelog
-Format: Keep a Changelog. Versioning: SemVer (see `RELEASING.md`).
+Format: Keep a Changelog. SemVer: RELEASING.md.
+
+## [Unreleased]
+
+## [2.3.0] - 2026-12-28
+Reverse-engineering audit: validator mutation controls, safety annex, connection/judge, card stress, culprit/protocol, Muse skill.yaml, canonical install, real lessons/demos/eval.
 
 ## [Unreleased]
 

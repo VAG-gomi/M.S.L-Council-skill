@@ -1,5 +1,8 @@
-# Demo — bug hunt funnel (recorded 2026-12-28)
-113 claimed → 111 deduped → 105 admissible → 7 confirmed (1 REAL Mira-hidden + 6 EDGE) → 7 fixed → 4 re-verified; 98 THEORETICAL parked.
-Lesson: headline 113 was unproven; split REAL/EDGE/hypotheses is the honest count.
-
-Funnel: 113 claimed -> 111 deduped -> 105 admissible -> 7 confirmed (1 REAL + 6 EDGE) -> 7 fixed -> 4 re-verified; 98 THEORETICAL parked. Headline lesson: bare '113 bugs' was claim inflation; split counts restored trust.
+# Demo bug hunt (recorded, illustrative)
+Input claim: "40 bugs, ship blocked." Evidence: owner screenshot login invisible (REAL),
+locale crash reproduced once (EDGE), cache note untested (THEORETICAL), duplicate screenshot,
+"feels slow" unmeasured (THEORETICAL).
+Refuter: ship-block does not follow from 2 confirmed; login REAL may block, owner judges.
+Funnel: 5 claimed -> 4 deduped -> 2 confirmed (1 REAL + 1 EDGE) + 2 hypotheses parked.
+Controls: known-bad 5/5, known-good 0/5. Verdict WARN, owner eye UNJUDGED.
+Historical recorded funnel: 113 claimed -> 7 confirmed (1 REAL + 6 EDGE), 98 hypotheses parked.

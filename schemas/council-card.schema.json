@@ -20,6 +20,16 @@
     },
     "owner_must_rule": {
       "type": "string"
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "seats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "required": [
@@ -28,5 +38,5 @@
     "baseline",
     "bar"
   ],
-  "additionalProperties": true
+  "additionalProperties": false
 }

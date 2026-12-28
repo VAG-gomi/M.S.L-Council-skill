@@ -1,4 +1,4 @@
-# M.S.L Council Skill — v2.2.0
+# M.S.L Council Skill — v2.3.0
 
 [![check](https://github.com/VAG-gomi/M.S.L-Council-skill/actions/workflows/check.yml/badge.svg)](https://github.com/VAG-gomi/M.S.L-Council-skill/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
@@ -6,6 +6,8 @@
 flowchart LR
  Card-->Seats-->Refuter-->Funnel-->OwnerEye
 ```
+
+What it does: evidence-gated multi-seat thinking that stops invented bug counts and false PASS. Cost: slower than plain prompting; use lightweight mode for small questions.
 
 Contents: Quickstart · Install · Versions · Contents · Core rules · Licence
 
@@ -28,7 +30,7 @@ See `VERSIONS.md` for the change record.
 - `versions/` — upgraded and previous (labelled reconstruction) formations.
 - `examples/` — worked Council call, bug-hunt funnel, Runtime Council session.
 - `tests/check_repo.py` — repository checks (run: `python3 tests/check_repo.py`).
-- `VERSION`, `skill.json` — version (2.2.0) and package metadata.
+- `VERSION`, `skill.json` — version (2.3.0) and package metadata.
 - `INSTALL.md`, `RELEASING.md`, `docs/ci/check.yml` — install, SemVer/release process, CI workflow (live in Actions; check.yml green).
 - `CHANGELOG.md`, `RELEASE_NOTES.md` — change and release records.
 - `CONTRIBUTING.md`, `SECURITY.md` — contribution and security policy.
@@ -37,7 +39,7 @@ See `VERSIONS.md` for the change record.
 
 ## Start here (stranger agent / user)
 `QUICKSTART.md` (5 min) · `GLOSSARY.md` · `AGENTS-snippet.md` (any agent) ·
-`eval/` (seeded self-test + rubric) · `FAQ.md`. No performance benchmark is
+`eval/` (seeded self-test + rubric + published audit result `eval/results.md`) · `FAQ.md`. No performance benchmark is
 claimed: prove it on your agent with eval/ and publish funnel + control score.
 
 ## Core rules (summary)

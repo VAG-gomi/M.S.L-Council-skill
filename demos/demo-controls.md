@@ -1,4 +1,4 @@
-# Demo — seeded controls
-Plant 5 known-bad + 5 known-good look-alikes secretly. Hunt must detect ≥4/5 bad, flag 0/5 good, else UNKNOWN discard count. Controls never counted in hunt total.
-
-Seed 5 known-bad (e.g. hidden model, stale save, fake PASS) + 5 known-good look-alikes. Hunt must detect >=4/5 bad and flag 0/5 good, else verdict UNKNOWN and count discarded. Rotate seeds; hunters learning seeds invalidates controls.
+# Demo controls
+Seed-Keeper plants: broken login (bad), locale crash (bad), correct empty-state (good),
+intended confirmation dialog (good). Hunt finds both bad, clears both good.
+Score: bad 2/2, good 0/2 flagged. If a good is flagged or bad missed: verdict UNKNOWN.

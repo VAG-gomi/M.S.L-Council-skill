@@ -1,11 +1,13 @@
-# Lesson 02-formation — Formation
+# Lesson 02-formation
 
-**Think:** Seats: Modder, AGI Way, EBI, Ledger/Safety, Tools/Unknown. Rotating: Reproducer, Refuter, Owner-Eye Advocate, Seed-Keeper.
+**Think:** Five seats + rotating duties; Chair records, no verdict vote.
 
-**Do:** apply on one small named question; write card first (templates/council-card.md).
+**Do:** Apply it on one small real question; write card first.
 
-**Check:** evidence labelled OBSERVED/INFERRED/UNKNOWN; refutation attempted before PASS.
+**Practice:** Run one question seat-by-seat in writing; force one dissent.
 
-**Avoid drift:** bare counts, self-adoption, presence=PASS, spending owner eye unasked.
+**Pass check:** Each seat answers only its question; dissent preserved.
 
-**Practice:** run this lesson on one small real question from your own work; write the card, attempt refutation, label evidence. **Pass check:** a stranger reading your output can tell what was OBSERVED, what is UNKNOWN, and what the owner must still judge.
+**Common wrong answer:** bare count, presence=PASS, self-adoption, spending owner eye unasked.
+
+**Avoid drift:** label OBSERVED/INFERRED/UNKNOWN; refutation before PASS.

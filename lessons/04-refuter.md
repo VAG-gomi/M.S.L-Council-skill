@@ -1,11 +1,13 @@
-# Lesson 04-refuter — Finder ≠ judge
+# Lesson 04-refuter
 
-**Think:** Finder hypothesizes, independent reproducer re-runs, refuter tries kill: duplicate/intended/artefact/normal works.
+**Think:** Finder != judge; refuter tries to kill.
 
-**Do:** apply on one small named question; write card first (templates/council-card.md).
+**Do:** Apply it on one small real question; write card first.
 
-**Check:** evidence labelled OBSERVED/INFERRED/UNKNOWN; refutation attempted before PASS.
+**Practice:** Take your favourite claim; write duplicate/intended/artefact kills.
 
-**Avoid drift:** bare counts, self-adoption, presence=PASS, spending owner eye unasked.
+**Pass check:** Claim survives with evidence or is downgraded.
 
-**Practice:** run this lesson on one small real question from your own work; write the card, attempt refutation, label evidence. **Pass check:** a stranger reading your output can tell what was OBSERVED, what is UNKNOWN, and what the owner must still judge.
+**Common wrong answer:** bare count, presence=PASS, self-adoption, spending owner eye unasked.
+
+**Avoid drift:** label OBSERVED/INFERRED/UNKNOWN; refutation before PASS.
