@@ -17,5 +17,9 @@ with tempfile.TemporaryDirectory() as td:
  print("eval control known-bad:", "FAIL as required" if rb.returncode else "UNKNOWN passed")
  print("eval control known-good:", "PASS as required" if rg.returncode==0 else "FAIL")
  if rb.returncode==0 or rg.returncode!=0: rc=rc or 1
+import shutil as _sh
+if _sh.which("node"):
+ r=subprocess.run(["node","--test"],cwd=root/"runtime"); rc=rc or r.returncode
+else: print("node absent: runtime tests UNKNOWN")
 print("PASS verification" if rc==0 else "FAIL verification")
 sys.exit(rc)

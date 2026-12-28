@@ -1,0 +1,18 @@
+{
+  "description": "M.S.L Massive Council runtime: 67 tiered agents (core/method/skill/project/system); simple ranking \u2014 suggestion, proof, pass/fail, rank PASS only, take top.",
+  "name": "msl-council-runtime",
+  "scripts": {
+    "demo": "node src/cli.mjs \"how achieve autonomous discovery\" --out DEMO_REPORT.md",
+    "test": "node --test",
+    "example:runtime": "node examples/runtime.mjs"
+  },
+  "type": "module",
+  "version": "2.4.0",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./runtime": "./src/runtime.mjs",
+    "./council": "./src/council.mjs"
+  },
+  "license": "Apache-2.0"
+}

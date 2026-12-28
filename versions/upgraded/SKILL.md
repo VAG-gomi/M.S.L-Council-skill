@@ -4,7 +4,7 @@ description: Council + Runtime Council — multi-seat thinking with REAL/EDGE/TH
 license: Apache-2.0
 compatibility: Any agent that can read Markdown instructions; Python 3 optional for scripts. No network required.
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   author: "Shariya Kabir"
 ---
 
@@ -199,3 +199,7 @@ Read only what the task needs, relative to this skill root:
 - Glossary: [references/glossary.md](references/glossary.md)
 - Templates: [assets/council-card.md](assets/council-card.md), [assets/bug-claim.md](assets/bug-claim.md), [assets/proof-packet.md](assets/proof-packet.md), [assets/owner-eye-packet.md](assets/owner-eye-packet.md)
 - Chair: publishes card, enforces caps/stop, records dissent; does not vote on verdict.
+
+## Massive Council Runtime (67 agents)
+
+Executable runtime in `runtime/`: 67 tiered agents — core 9, method 14 primary, skill 21 custom, project councils (Jerusalem 7 · TinyTunes 6 · UAI 10 · Eve 4, cross-tagged), system advisors 16. Origins: owner-custom 21 · owner-successful 30 · system-advisor 16. Simple ranking: suggestion → working proof → pass/fail → rank PASS only → take top; fail discarded even at weight 99. Callable live: `createRuntimeCouncil().ask(question)` (`runtime/src/runtime.mjs`); CLI `node runtime/src/cli.mjs "question"`. Tests: `cd runtime && npm test` (15 tests). Demo: `runtime/DEMO_REPORT.md` (top: Investigator). Owner eye final; autonomous discovery UNKNOWN.

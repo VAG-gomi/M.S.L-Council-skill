@@ -3,7 +3,10 @@ Format: Keep a Changelog. SemVer: RELEASING.md.
 
 ## [Unreleased]
 
-## [2.3.1] - 2026-12-28
+## [2.4.0] - 2026-12-28
+- Massive Council runtime merged: 67 agents (core/method/skill/project/system), simple ranking, runtime ask(), CLI, 15 tests, demo. Categorised inventory.
+
+## [2.4.0] - 2026-12-28
 - INVENTORY.md: exact file count, kinds, locations (should-be vs are-there manifest).
 
 ## [2.3.0] - 2026-12-28

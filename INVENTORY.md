@@ -1,37 +1,57 @@
-# Inventory — should-be vs are-there (v2.3.1)
+# Inventory — should-be vs are-there (v2.4.0)
 
 Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itself).
-**Total: 102 files** · SHA256SUMS entries: 101 · required-by-checker: see tests/check_repo.py REQUIRED.
+**Total: 112 files** · SHA256SUMS entries: 111 · required-by-checker: see tests/check_repo.py REQUIRED.
+
+## By category
+
+| Category | Files |
+|---|---:|
+| Root docs/governance | 33 |
+| Teaching | 18 |
+| Templates | 10 |
+| Data | 10 |
+| Executable runtime (67 agents) | 10 |
+| Verification/install | 8 |
+| Evaluation | 7 |
+| GitHub/CI | 6 |
+| Reference | 5 |
+| Version history | 2 |
+| Agent descriptor | 1 |
+| Docs/CI | 1 |
+| Verification | 1 |
 
 ## By location
 
 | Location | Files |
 |---|---:|
 | (root) | 33 |
-| .github | 6 |
-| agents | 1 |
-| assets | 5 |
-| data | 6 |
-| demos | 4 |
-| docs | 1 |
-| eval | 7 |
-| examples | 3 |
 | lessons | 10 |
-| references | 5 |
-| schemas | 4 |
+| runtime | 10 |
 | scripts | 8 |
+| eval | 7 |
+| .github | 6 |
+| data | 6 |
+| assets | 5 |
+| references | 5 |
 | templates | 5 |
+| demos | 4 |
+| schemas | 4 |
+| examples | 3 |
+| versions | 2 |
+| agents | 1 |
+| docs | 1 |
 | tests | 1 |
 | tutorial | 1 |
-| versions | 2 |
 
 ## By kind
 
 | Kind | Files |
 |---|---:|
-| .md | 70 |
-| .json | 8 |
+| .md | 72 |
+| .json | 9 |
 | (no extension) | 7 |
+| .mjs | 7 |
 | .py | 6 |
 | .yml | 4 |
 | .yaml | 2 |
@@ -39,6 +59,11 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 | .cff | 1 |
 | .csv | 1 |
 | .ps1 | 1 |
+
+## Massive Council runtime (67 agents)
+
+- Agents: 67 = core 9 + method 14 primary + skill 21 custom + project cross-tagged (Jerusalem 7 · TinyTunes 6 · UAI 10 · Eve 4) + system advisors 16; origins owner-custom 21 · owner-successful 30 · system-advisor 16.
+- Runtime files: 10 (src 4 · test 2 · examples 1 · README 1 · DEMO_REPORT 1 · package.json 1). Tests 15/15.
 
 ## Every file
 
@@ -121,6 +146,16 @@ Generated manifest. Rule: total files = SHA256SUMS entries + 1 (SHA256SUMS itsel
 - `references/glossary.md`
 - `references/runtime-gates.md`
 - `references/seats.md`
+- `runtime/DEMO_REPORT.md`
+- `runtime/README.md`
+- `runtime/examples/runtime.mjs`
+- `runtime/package.json`
+- `runtime/src/cli.mjs`
+- `runtime/src/council.mjs`
+- `runtime/src/index.mjs`
+- `runtime/src/runtime.mjs`
+- `runtime/test/council.test.mjs`
+- `runtime/test/runtime.test.mjs`
 - `schemas/README.md`
 - `schemas/bug-claim.schema.json`
 - `schemas/council-card.schema.json`
