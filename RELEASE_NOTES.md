@@ -1,6 +1,6 @@
 # Release Notes
 
-## Initial public release — 2026-12-28
+## v2.0.0 — 2026-12-28 (initial public release; tag/Release pending owner step, see RELEASING.md)
 
 M.S.L Council Skill: Council + Runtime Council skill by Shariya Kabir /
 Miss Shy Lady (M.S.L), licensed under the Apache License 2.0

@@ -1,23 +1,23 @@
 # Changelog
+Format: Keep a Changelog. Versioning: SemVer (see `RELEASING.md`).
 
-## 2026-12-28 — Full repository build
-- Apache License 2.0 added (`LICENSE`, copyright 2026 Shariya Kabir) with `NOTICE`.
-- README expanded: repository contents and core-rules summary; licence updated
-  from UNKNOWN to Apache-2.0 in README and VERSIONS.
-- Examples added: basic Council call, bug-hunt funnel, Runtime Council session.
-- Repository checks added: `tests/check_repo.py`.
-- `CONTRIBUTING.md`, `SECURITY.md`, and `RELEASE_NOTES.md` added.
+## [Unreleased]
 
-## 2026-12-28 — Upgraded formation (current)
-Owner ruling: "first upgrade Council, then hunting continues trustworthy."
-- REAL/EDGE/THEORETICAL bug admission gate; bare bug counts banned.
-- Finder ≠ judge: independent Reproducer plus rotating Refuter/Bug-Defender.
-- Seeded known-bad/known-good controls in every hunt.
-- Visible baseline / golden path first; Owner-Eye Advocate.
-- Funnel counting and mandatory proof packet.
-- Leashed self-improvement loop: recursion in thinking, never in authority.
+## [2.0.0] - 2026-12-28
+### Added
+- Upgraded formation (current `SKILL.md`): REAL/EDGE/THEORETICAL bug
+  admission gate (bare counts banned), finder != judge refuter, seeded
+  known-bad/known-good controls, visible baseline first, Owner-Eye
+  Advocate, funnel counting, leashed self-improvement loop.
+- Repository main work: `VERSION` (2.0.0), `skill.json` metadata,
+  `INSTALL.md`, `RELEASING.md` (SemVer mapping + owner tag/release/CI
+  steps), `docs/ci/check.yml` (CI ready to paste), issue/PR templates,
+  `.gitignore`, `SHA256SUMS`, version-consistency checks.
+- Examples, `CONTRIBUTING.md`, `SECURITY.md`, `RELEASE_NOTES.md`.
+- Apache License 2.0 (`LICENSE`, copyright 2026 Shariya Kabir) + `NOTICE`.
 
-## Before 2026-12-28 — Previous formation
-Five-seat Council + Runtime Council, simple pass-only ranking, UNKNOWN
-protocol. Preserved in `versions/previous/SKILL.md` as a labelled
-reconstruction; the byte-original was not retained.
+## [1.0.0] - before 2026-12-28
+- Previous formation: five-seat Council + Runtime Council, simple
+  pass-only ranking, UNKNOWN protocol. Preserved in
+  `versions/previous/SKILL.md` as a labelled reconstruction;
+  byte-original not retained.

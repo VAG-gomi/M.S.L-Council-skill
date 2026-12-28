@@ -1,4 +1,6 @@
-# M.S.L Council Skill
+# M.S.L Council Skill — v2.0.0
+
+Version: see `VERSION` / `skill.json`. Install: `INSTALL.md`. Releasing: `RELEASING.md`.
 
 Council + Runtime Council skill by Shariya Kabir / Miss Shy Lady (M.S.L).
 
@@ -17,6 +19,8 @@ See `VERSIONS.md` for the change record.
 - `versions/` — upgraded and previous (labelled reconstruction) formations.
 - `examples/` — worked Council call, bug-hunt funnel, Runtime Council session.
 - `tests/check_repo.py` — repository checks (run: `python3 tests/check_repo.py`).
+- `VERSION`, `skill.json` — version (2.0.0) and package metadata.
+- `INSTALL.md`, `RELEASING.md`, `docs/ci/check.yml` — install, SemVer/release process, CI workflow (owner pastes into Actions; connector cannot push workflows, tags, or releases).
 - `CHANGELOG.md`, `RELEASE_NOTES.md` — change and release records.
 - `CONTRIBUTING.md`, `SECURITY.md` — contribution and security policy.
 - `LICENSE`, `NOTICE` — Apache-2.0 licence and copyright notice.

@@ -1,6 +1,7 @@
 # Versions
 
-## Upgraded — 2026-12-28 (current)
+## v2.0.0 Upgraded — 2026-12-28 (current)
+SemVer mapping and release process: `RELEASING.md`. Tag/Release/CI are owner website steps (connector limits), not yet claimed done.
 Owner ruling: "first upgrade Council, then hunting continues trustworthy."
 Added: REAL/EDGE/THEORETICAL admission gate (never merged, bare count banned),
 finder ≠ judge (Reproducer + rotating Refuter/Bug-Defender), seeded
@@ -11,7 +12,7 @@ leashed self-improvement loop (singularity-like recursion in thinking, never
 in authority; owner ruling gate; versioned snapshot/rollback), card/gates/
 quorum rules, calibration ledger, re-audit default (code-read = THEORETICAL).
 
-## Previous — before 2026-12-28 upgrade
+## v1.0.0 Previous — before 2026-12-28 upgrade
 Five-seat Council + Runtime Council, simple pass-only ranking, UNKNOWN
 protocol. Preserved here as labelled reconstruction (see
 `versions/previous/SKILL.md`); byte-original not retained — recorded honestly.

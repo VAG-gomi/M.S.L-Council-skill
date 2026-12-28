@@ -29,6 +29,10 @@ REQUIRED = [
     "examples/bug-hunt-funnel.md",
     "examples/runtime-council-session.md",
     "tests/check_repo.py",
+    "VERSION", "skill.json", "INSTALL.md", "RELEASING.md",
+    "docs/ci/check.yml", ".gitignore",
+    ".github/ISSUE_TEMPLATE/bug-claim.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
 ]
 
 
@@ -96,6 +100,17 @@ def check(root):
         if len(read(root, rel).strip()) < 200:
             failures.append(f"{rel} is suspiciously short")
 
+    import json as _json
+    ver = read(root, "VERSION").strip()
+    meta = _json.loads(read(root, "skill.json"))
+    if meta.get("version") != ver:
+        failures.append("skill.json version != VERSION")
+    if f"[{ver}]" not in read(root, "CHANGELOG.md"):
+        failures.append("CHANGELOG missing [VERSION] heading")
+    if f"v{ver}" not in read(root, "RELEASE_NOTES.md"):
+        failures.append("RELEASE_NOTES missing vVERSION heading")
+    if meta.get("license") != "Apache-2.0":
+        failures.append("skill.json license != Apache-2.0")
     return failures
 
 
