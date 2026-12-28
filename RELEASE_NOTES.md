@@ -1,5 +1,8 @@
 # Release Notes
 
+## v2.0.1 — 2026-12-28
+Complete setup, tutorial, lessons, demos, data, templates, schemas, scripts, install and verification. Tag/Release pending owner step.
+
 ## v2.0.0 — 2026-12-28 (initial public release; tag/Release pending owner step, see RELEASING.md)
 
 M.S.L Council Skill: Council + Runtime Council skill by Shariya Kabir /

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BugClaim",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "class": {
+      "enum": [
+        "REAL",
+        "EDGE",
+        "THEORETICAL"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "class",
+    "title"
+  ],
+  "additionalProperties": true
+}

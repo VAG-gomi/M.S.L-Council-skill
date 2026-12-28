@@ -1,0 +1,16 @@
+[
+  {
+    "id": "BUG-001",
+    "class": "REAL",
+    "title": "Mira hidden, studio opened avatar",
+    "evidence": "owner observed",
+    "root_cause": "saved project not opened by default"
+  },
+  {
+    "id": "HYP-001",
+    "class": "THEORETICAL",
+    "title": "code-read suspicion example",
+    "evidence": "none",
+    "root_cause": "unknown"
+  }
+]

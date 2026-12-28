@@ -33,6 +33,13 @@ REQUIRED = [
     "docs/ci/check.yml", ".gitignore",
     ".github/ISSUE_TEMPLATE/bug-claim.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
+    "SETUP.md","VERIFICATION.md","tutorial/README.md","lessons/README.md",
+    "lessons/01-triggers.md","lessons/09-owner-eye.md","demos/README.md",
+    "demos/demo-bug-hunt.md","data/README.md","data/funnel.json",
+    "data/council-card.json","data/calibration-ledger.csv","templates/README.md",
+    "templates/council-card.md","templates/proof-packet.md","schemas/README.md",
+    "schemas/bug-claim.schema.json","scripts/README.md","scripts/install.sh",
+    "scripts/verify.py","scripts/validate_data.py","scripts/demo_funnel.py",
 ]
 
 

@@ -1,0 +1,19 @@
+{
+  "question": "Is studio ready?",
+  "class": "REAL",
+  "baseline": "open\u2192model visible\u2192core actions\u2192save/reload",
+  "bar": "controls pass + funnel reconciles",
+  "caps": {
+    "claims": 20,
+    "eye": 1
+  },
+  "seats": [
+    "Modder",
+    "AGI Way",
+    "EBI",
+    "Ledger/Safety",
+    "Tools/Unknown"
+  ],
+  "stop": "controls fail or owner stop",
+  "owner_must_rule": "pass/fail eye"
+}

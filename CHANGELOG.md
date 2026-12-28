@@ -3,6 +3,10 @@ Format: Keep a Changelog. Versioning: SemVer (see `RELEASING.md`).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-28
+### Added
+- Setup/tutorial/9 lessons/demos/data/templates/schemas/scripts/install/verification complete repository files.
+
 ## [2.0.0] - 2026-12-28
 ### Added
 - Upgraded formation (current `SKILL.md`): REAL/EDGE/THEORETICAL bug

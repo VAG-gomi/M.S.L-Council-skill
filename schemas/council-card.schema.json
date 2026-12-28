@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CouncilCard",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string"
+    },
+    "class": {
+      "type": "string"
+    },
+    "baseline": {
+      "type": "string"
+    },
+    "bar": {
+      "type": "string"
+    },
+    "stop": {
+      "type": "string"
+    },
+    "owner_must_rule": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "question",
+    "class",
+    "baseline",
+    "bar"
+  ],
+  "additionalProperties": true
+}

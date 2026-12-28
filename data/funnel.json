@@ -1,0 +1,15 @@
+{
+  "claimed": 113,
+  "deduped": 111,
+  "admissible": 105,
+  "confirmed": 7,
+  "real": 1,
+  "edge": 6,
+  "theoretical_parked": 98,
+  "fixed": 7,
+  "reverified": 4,
+  "controls": {
+    "known_bad_detected": "5/5",
+    "known_good_flagged": "0/5"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "known_bad": 5,
+  "known_good": 5,
+  "bar": "detect >=4/5 bad, flag 0/5 good",
+  "fail_verdict": "UNKNOWN"
+}
